@@ -1,93 +1,84 @@
-# PoliAct1 Preview
+# PoliAct CA1
 
-**QJ Robot** · [Code and frozen release](https://github.com/XinSu-QJRobots/PoliAct1-Preview/tree/v1.0.0-eval.7) · [Results](https://github.com/XinSu-QJRobots/PoliAct1-Preview/blob/v1.0.0-eval.7/results/README.md) · [Episode execution records](https://github.com/XinSu-QJRobots/PoliAct1-Preview/tree/v1.0.0-eval.7/results/trajectories)
+**XinSu-QJRobots** · [Code and results repository](https://github.com/XinSu-QJRobots/PoliAct-CA1) · [Submission code](https://github.com/XinSu-QJRobots/PoliAct-CA1/tree/16b366afe65e79a8451642bfcc5cfbc98f3e972d) · [Results](https://github.com/XinSu-QJRobots/PoliAct-CA1/tree/cec8e78)
 
-The code and result repository is currently private and shared with designated reviewers. Repository access is required to open these links; a public release may follow.
+The previous PoliAct1 Preview result in this document has been superseded by the final PoliAct CA1 evaluation package. The results below are self-evaluated by XinSu-QJRobots and have not yet been re-run by the RoboMME team.
 
 ## Introduction
 
-PoliAct1 Preview is a code-policy framework for memory-dependent robotic manipulation. A multimodal coding model uses public RGB-D observations and interaction history to operate a persistent, sandboxed Python kernel. Task memory combines frozen experience summaries with executable perception and manipulation skills, while the RoboMME-Plus simulator supplies observations, control-step accounting and terminal success labels. The evaluated release contains one selected strategy per task, its required skills and adapters, and episode-level execution records.
+PoliAct CA1 is a shared robot runtime that binds a natural-language instruction and public RGB-D evidence to a small declarative skill program, executes it through one joint-servo controller, and keeps identity, event and location memory inside a single episode. One runtime serves all 16 tasks; each task contributes only a configuration and, where needed, a task program.
 
 ## Results
 
 **Track:** Agentic Track.
 
-**Evaluated by:** QJ Robot. **Results snapshot:** 2026-11-18.
+**Evaluated by:** XinSu-QJRobots. **Results snapshot:** 2026-12-08.
 
-**Setting:** FS — task-specific prompt/memory and skill-code adaptation, without model-weight updates.
+**Setting:** Hybrid, stored as `demo&interaction` in the frozen evaluation manifest. The development process used task-specific prompt/memory and executable skill adaptation; no model-weight checkpoint was produced.
 
-**API Cost — Agentic Track:** **Estimated Qwen list-price equivalent: US$2,018.11 total; US$2.52/episode** across the reported 800 episodes, including unsuccessful episodes. This equals **CNY 13,455.14**, using `qwen3.8-max` [China list prices](https://help.aliyun.com/zh/model-studio/model-pricing) checked 2026-11-18: CNY 12/million input and CNY 36/million output tokens. Conversion uses [2026-11-18 reference FX](https://api.frankfurter.dev/v1/2026-11-18?base=USD&symbols=CNY), US$1 = CNY 6.6672. Recorded usage covers 793/800 episodes: 1,040,659,635 input tokens (including 984,161,664 cache-read tokens) and 26,867,293 output tokens. Cached input is counted once at the full input price; no cache discount is assumed. **Actual combined-model spending is incomplete:** GPT visual-plan review and requests without usage records are not priced. See [cost calculation](https://github.com/XinSu-QJRobots/PoliAct1-Preview/blob/v1.0.0-eval.7/docs/COST.md).
+**Model:** `gpt-6-astra` for model-backed TEST tasks. Development policy calls used `qwen3.8-max` and a Codex coding agent. The frozen policies were not re-developed after the model switch.
 
-RoboMME-Plus TEST comprises **16 tasks × 50 episodes = 800 episodes**, using **`waypoint`** actions. Only simulator success counts. Failures, model stops, timeouts, initialization errors and the abandoned episode remain in the denominator. All recorded execution-step counts are within the supplied `ceil(1.5 * oracle_policy_step) + 200` budget.
+RoboMME-Plus TEST comprises **16 tasks × 50 episodes = 800 episodes**. Only the native simulator terminal signal counts as success. Failures, timeouts, initialization/runtime errors and episodes without a native outcome remain in the denominator.
 
-| Suite | Task | Successes | Success (%) |
-| --- | --- | --- | --- |
-| Counting | BinFill | 26/50 | 52.00 |
-| Counting | PickXtimes | 43/50 | 86.00 |
-| Counting | SwingXtimes | 48/50 | 96.00 |
-| Counting | StopCube | 16/50 | 32.00 |
-| Permanence | VideoUnmask | 38/50 | 76.00 |
-| Permanence | VideoUnmaskSwap | 40/50 | 80.00 |
-| Permanence | ButtonUnmask | 37/50 | 74.00 |
-| Permanence | ButtonUnmaskSwap | 13/50 | 26.00 |
-| Reference | PickHighlight | 32/50 | 64.00 |
-| Reference | VideoRepick | 47/50 | 94.00 |
-| Reference | VideoPlaceButton | 48/50 | 96.00 |
-| Reference | VideoPlaceOrder | 42/50 | 84.00 |
-| Imitation | MoveCube | 1/50 | 2.00 |
-| Imitation | InsertPeg | 18/50 | 36.00 |
-| Imitation | PatternLock | 33/50 | 66.00 |
-| Imitation | RouteStick | 10/50 | 20.00 |
-| **Overall** | **All tasks** | **492/800** | **61.50** |
+**Overall native success rate: 394/800 (49.25%).** There are 406 unsuccessful episodes. The evaluation produced 780 videos; 20 episodes have no video (15 from `VideoPlaceOrder` and 5 from `MoveCube`), with reasons recorded in [`missing_videos.csv`](https://github.com/XinSu-QJRobots/PoliAct-CA1/blob/main/results/missing_videos.csv).
 
-### Training Details
+| Task | Successes | Success (%) |
+| --- | ---: | ---: |
+| VideoUnmask | 33/50 | 66.00 |
+| ButtonUnmask | 36/50 | 72.00 |
+| StopCube | 28/50 | 56.00 |
+| VideoPlaceOrder | 24/50 | 48.00 |
+| VideoPlaceButton | 27/50 | 54.00 |
+| VideoRepick | 31/50 | 62.00 |
+| PickXtimes | 32/50 | 64.00 |
+| SwingXtimes | 33/50 | 66.00 |
+| BinFill | 35/50 | 70.00 |
+| PickHighlight | 28/50 | 56.00 |
+| ButtonUnmaskSwap | 5/50 | 10.00 |
+| PatternLock | 22/50 | 44.00 |
+| VideoUnmaskSwap | 30/50 | 60.00 |
+| InsertPeg | 20/50 | 40.00 |
+| RouteStick | 10/50 | 20.00 |
+| MoveCube | 0/50 | 0.00 |
+| **Overall** | **394/800** | **49.25** |
 
-- **Adaptation:** official RoboMME-Plus TRAIN examples and interaction feedback were used to refine prompts, task memories and executable skills. No model weights were updated. Final strategy revisions, memory hashes and available TRAIN validation results are in the [task catalog](https://github.com/XinSu-QJRobots/PoliAct1-Preview/blob/v1.0.0-eval.7/src/poliact1/catalog.json); these validation rows are not a complete count of historical development interactions.
-- **Frozen strategies:** each task loads its selected memory and task adapter from the linked release. Strategies are not updated by the evaluation entry point. See the [strategy files](https://github.com/XinSu-QJRobots/PoliAct1-Preview/tree/v1.0.0-eval.7/src/poliact1/strategies) and [method description](https://github.com/XinSu-QJRobots/PoliAct1-Preview/blob/v1.0.0-eval.7/docs/METHOD.md) for selection scope and exceptions.
-- **Policy inputs:** public front/wrist RGB-D, camera calibration, robot state, task instruction and task-provided demonstration/history observations. Oracle scoring and subtask diagnostics are not policy inputs.
-- **MoveCube:** the evaluated implementation uses externally generated GPT visual-plan files, reusing them only when conditioning/current images match. Unmatched images require an external plan provider; the release does not autonomously call a GPT API for those plans. See [the visual-plan interface](https://github.com/XinSu-QJRobots/PoliAct1-Preview/blob/v1.0.0-eval.7/docs/EVALUATION.md#movecube-visual-plans). The very low MoveCube success rate (1/50, 2.00%) indicates overfitting to the training set; this task-specific strategy may therefore be omitted from optional reproduction runs, while its recorded outcomes remain included in the reported 800-episode aggregate.
+### Method and training details
+
+- **Action space:** `joint_angle` with native `joint_servo` control for every task.
+- **Demonstrations:** conditioning video frames are read from public reset observations. The frozen catalog records task-specific frame budgets: 512 frames for 12 tasks, 4096 for `VideoRepick`, `VideoPlaceButton` and `VideoUnmaskSwap`, and 16384 for `VideoPlaceOrder`.
+- **Development:** a Codex coding agent developed task programs under prompt version `prompt_v_ca1_042`. The registered study contains 145 development starts across 16 tasks, with at most 10 starts per task. Candidate selection used TRAIN native successes; TEST feedback was not used for selection.
+- **Inference:** each TEST episode runs with the frozen entry point, code, prompt, tools and weights. There is no cross-episode learning state and no TEST-time optimization.
+- **TEST usage:** 3,033 `gpt-6-astra` calls over 800 episodes, totaling 23,181,864 prompt tokens and 345,277 completion tokens. API costs were not converted to USD; local compute is excluded.
 
 ### Reproduce
 
-- **Code:** `v1.0.0-eval.7`, commit `2c0c096dc48c` in the linked reviewer-access repository.
-- **Benchmark:** `RoboMME/robomme_benchmark@5166f74b735c6b76f077a89426ef2cc4f8839b57`; ManiSkill revision `07be6fbc66350ddca200abfb0a11b692f078f7fd`.
-- **Model:** API alias `qwen3.8-max`, reasoning `max`. An immutable provider checkpoint ID is unavailable. Maximum response tokens: 16,384, or 32,768 for PatternLock, InsertPeg and RouteStick. Reviewers must provide their own compatible Qwen API endpoint and key; neither a hosted API service nor credentials are distributed.
-- **Seed:** fixed benchmark episode seeds; no additional inference seed was set.
-- **Hardware:** NVIDIA A800-SXM4-80GB, PhysX CPU simulation and NVIDIA Vulkan GPU rendering; Python 3.11 on Linux.
-- **History and context:** public observation history is processed by the frozen [task adapters](https://github.com/XinSu-QJRobots/PoliAct1-Preview/tree/v1.0.0-eval.7/src/poliact1/backends). Conditioning samplers use task-specific frame sampling and image construction rather than one uniform image budget; their settings are fixed in that release. The API service determines the effective model context limit, which is not recorded as an immutable checkpoint property.
-- **Instructions:** [installation, API configuration and evaluation guide](https://github.com/XinSu-QJRobots/PoliAct1-Preview/blob/v1.0.0-eval.7/docs/EVALUATION.md). Existing RoboMME installations can be used through `ROBOMME_ROOT` and `POLIACT_SIM_PYTHON`.
+- **Code and results:** [XinSu-QJRobots/PoliAct-CA1](https://github.com/XinSu-QJRobots/PoliAct-CA1).
+- **Submission code revision:** [`16b366a`](https://github.com/XinSu-QJRobots/PoliAct-CA1/tree/16b366afe65e79a8451642bfcc5cfbc98f3e972d).
+- **Results revision:** [`cec8e78`](https://github.com/XinSu-QJRobots/PoliAct-CA1/tree/cec8e78).
+- **Run instructions:** [`submission/README.md`](https://github.com/XinSu-QJRobots/PoliAct-CA1/blob/main/submission/README.md).
+- **Result summary:** [`results/summary.md`](https://github.com/XinSu-QJRobots/PoliAct-CA1/blob/main/results/summary.md).
+- **Per-episode results:** [`results/episodes.csv`](https://github.com/XinSu-QJRobots/PoliAct-CA1/blob/main/results/episodes.csv) and [`results/episodes.json`](https://github.com/XinSu-QJRobots/PoliAct-CA1/blob/main/results/episodes.json).
+- **Videos and result browser:** [`results/videos/`](https://github.com/XinSu-QJRobots/PoliAct-CA1/tree/main/results/videos) and [`results/index.html`](https://github.com/XinSu-QJRobots/PoliAct-CA1/blob/main/results/index.html).
+- **Evaluation score:** [`results/score.json`](https://github.com/XinSu-QJRobots/PoliAct-CA1/blob/main/results/score.json).
 
-```bash
-git clone --depth 1 --branch v1.0.0-eval.7 https://github.com/XinSu-QJRobots/PoliAct1-Preview.git
-cd PoliAct1-Preview
-uv sync --frozen --extra report
+The submission package can be verified with `python -B policy.py verify` from the `submission/` directory. Reviewers should provide their own compatible API endpoint and credentials; no credentials are distributed.
 
-# Point to the existing, pinned RoboMME installation and its interpreter.
-export ROBOMME_ROOT=/path/to/robomme_benchmark
-export POLIACT_SIM_PYTHON=/path/to/robomme/simulator-env/bin/python
+### Audit record
 
-# Supply your own compatible Qwen endpoint and credentials.
-export OPENAI_BASE_URL=https://your-provider.example/v1
-read -rs -p 'Your Qwen API key: ' OPENAI_API_KEY
-export OPENAI_API_KEY
+The locally preserved submission package, development study and frozen evaluation records were audited against the three protocol checks. The audit conclusion is **PASS WITHIN AUDITED SCOPE**:
 
-uv run --no-sync poliact1 verify
-uv run --no-sync python tools/preflight.py
-uv run --no-sync poliact1 doctor
-uv run --no-sync poliact1 eval --tasks all --dataset test --episodes all \
-  --gpus 0,1,2,3 --lanes-per-gpu 2 --videos --output runs/plus-full800
-```
+- no forbidden information access was observed;
+- no task exceeded the 10-start development budget; and
+- no test-time optimization after the freeze was observed.
 
-GitHub access must be authenticated before cloning the private repository. The full-suite command includes MoveCube and therefore retains its external visual-plan dependency. The guide also provides a separate 15-task command that excludes MoveCube; that subset does not replace the 800-episode table.
+The audit report is available at [`doc/AUDIT_RESULT.md`](https://github.com/XinSu-QJRobots/PoliAct-CA1/blob/main/doc/AUDIT_RESULT.md). This conclusion is limited to the files, logs, ledgers and hashes listed in that report and does not extend to records outside the audited scope.
 
-**Result artifacts:** [per-task scores](https://github.com/XinSu-QJRobots/PoliAct1-Preview/blob/v1.0.0-eval.7/results/README.md), [800 episode outcomes](https://github.com/XinSu-QJRobots/PoliAct1-Preview/blob/v1.0.0-eval.7/results/episodes.json), [trajectory index](https://github.com/XinSu-QJRobots/PoliAct1-Preview/blob/v1.0.0-eval.7/results/trajectory-index.json) and [execution JSON files](https://github.com/XinSu-QJRobots/PoliAct1-Preview/tree/v1.0.0-eval.7/results/trajectories). The records contain 41,143 commands: 793 available command sequences, one partial abandoned sequence and six reset failures with no actions. Complete model conversations and original RGB-D/video binaries are not included in this compact repository.
+### Released artifacts
 
-### Released Checkpoints
-
-No new learned checkpoint is produced. The release provides [16 frozen task memories](https://github.com/XinSu-QJRobots/PoliAct1-Preview/tree/v1.0.0-eval.7/src/poliact1/strategies), [task/model configuration](https://github.com/XinSu-QJRobots/PoliAct1-Preview/blob/v1.0.0-eval.7/src/poliact1/catalog.json) and the required executable skills. The underlying model is accessed through the API alias identified above.
+The repository includes frozen task strategies, the submission catalog, per-episode native outcomes, checksums, summary files and available videos. No learned checkpoint is produced; the model is accessed through the API model identified above.
 
 ### Citations
 
 - [RoboMME: Benchmarking and Understanding Memory for Robotic Generalist Policies](https://arxiv.org/abs/2603.04639).
 - [RoboMME benchmark and RoboMME-Plus submission template](https://github.com/RoboMME/robomme_benchmark/blob/main/doc/submission/model_example_plus.md).
-- [PoliAct1 Preview implementation credits](https://github.com/XinSu-QJRobots/PoliAct1-Preview/blob/v1.0.0-eval.7/ACKNOWLEDGEMENTS.md).
+- [PoliAct CA1 code and results](https://github.com/XinSu-QJRobots/PoliAct-CA1).
