@@ -15,7 +15,7 @@ FrameSamp+Modul is the RoboMME perceptual-memory baseline. It samples historical
 
 ### Overall results
 
-| Setting | Rollouts per task | Success | Development starts | Development API cost | Evaluation API cost |
+| Setting | Max Rollouts per task | Success | Total development rollouts | Development API cost | Evaluation API cost |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `Zero-shot` | 0 | 19/800 (2.38%) | 0 | N/A | N/A |
 

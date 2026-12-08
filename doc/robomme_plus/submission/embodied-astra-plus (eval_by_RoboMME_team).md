@@ -15,7 +15,7 @@ Embodied-Astra uses the `gpt-6-astra` API model directly as a robot policy. Give
 
 ### Overall results
 
-| Setting | Rollouts per task | Success | Development starts | Development API cost | Evaluation API cost |
+| Setting | Max Rollouts per task | Success | Total development rollouts | Development API cost | Evaluation API cost |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `Zero-shot` | 0 | 194/800 (24.25%) | 0 | N/A | ≈$760 |
 

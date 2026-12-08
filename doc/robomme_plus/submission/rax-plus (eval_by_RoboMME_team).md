@@ -17,7 +17,7 @@ RAX is an agentic framework that explores each task through rollouts, rehearses 
 
 ### Overall results
 
-| Setting | Rollouts per task | Success | Development starts | Development API cost | Evaluation API cost |
+| Setting | Max Rollouts per task | Success | Total development rollouts | Development API cost | Evaluation API cost |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `Demo-only` | 0 | 139/800 (17.38%) | 0 | ≈$80 | $0 |
 | `Interaction-only` | 10 | 372/800 (46.50%) | 123 | ≈$90 | $0 |

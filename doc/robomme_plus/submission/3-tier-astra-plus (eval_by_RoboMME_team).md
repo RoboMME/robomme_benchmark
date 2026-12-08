@@ -15,7 +15,7 @@
 
 ### Overall results
 
-| Setting | Rollouts per task | Success | Development starts | Development API cost | Evaluation API cost |
+| Setting | Max Rollouts per task | Success | Total development rollouts | Development API cost | Evaluation API cost |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `Zero-shot` | 0 | 70/800 (8.75%) | 0 | N/A | ≈$840 |
 

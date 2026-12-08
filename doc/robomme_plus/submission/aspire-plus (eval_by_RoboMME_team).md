@@ -17,7 +17,7 @@ ASPIRE is an agentic coding framework: a coordinator and task workers write task
 
 ### Overall results
 
-| Setting | Rollouts per task | Success | Development starts | Development API cost | Evaluation API cost |
+| Setting | Max Rollouts per task | Success | Total development rollouts | Development API cost | Evaluation API cost |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `Demo-only` | 0 | 140/800 (17.50%) | 0 | ≈$210 | $0 |
 | `Interaction-only` | 10 | 302/800 (37.75%) | 157 | ≈$160 | $0 |

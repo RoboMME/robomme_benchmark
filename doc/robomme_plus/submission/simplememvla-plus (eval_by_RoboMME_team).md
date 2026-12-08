@@ -15,7 +15,7 @@ SimpleMemVLA supplies sampled visual history as native video context to its visi
 
 ### Overall results
 
-| Setting | Rollouts per task | Success | Development starts | Development API cost | Evaluation API cost |
+| Setting | Max Rollouts per task | Success | Total development rollouts | Development API cost | Evaluation API cost |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `Zero-shot` | 0 | 14/800 (1.75%) | 0 | N/A | N/A |
 

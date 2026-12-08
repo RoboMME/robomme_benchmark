@@ -15,7 +15,7 @@ PonderPounce combines a Qwen3.5-9B episode-context model (Ponder) with a Pi0.5 a
 
 ### Overall results
 
-| Setting | Rollouts per task | Success | Development starts | Development API cost | Evaluation API cost |
+| Setting | Max Rollouts per task | Success | Total development rollouts | Development API cost | Evaluation API cost |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `Zero-shot` | 0 | 20/800 (2.50%) | 0 | N/A | N/A |
 
