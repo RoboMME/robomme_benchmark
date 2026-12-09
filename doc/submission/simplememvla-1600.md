@@ -1,4 +1,4 @@
-# SimpleMemVLA (1600-demo checkpoint, evaluated by RoboMME team)
+# SimpleMemVLA (`simplememvla_robomme_1600`, evaluated by RoboMME team)
 
 ### [Paper](https://arxiv.org/abs/2609.05533) | [Code](https://github.com/OpenBMB/SimpleMemVLA) | [Checkpoint](https://huggingface.co/yinchenghust/simplememvla_robomme_1600)
 
