@@ -59,12 +59,6 @@ The RoboMME team evaluated the new SimpleMemVLA checkpoint [`yinchenghust/simple
 </tr>
 </table>
 
-### Training Disclosure
-
-1. **Extra training data:** Unknown.
-2. **Simulator rollouts:** Unknown.
-3. **Builds on a previous RoboMME checkpoint:** Unknown.
-
 ### Evaluation Details
 We used the SimpleMemVLA repo's [`scripts/eval_robomme.sh`](https://github.com/OpenBMB/SimpleMemVLA/blob/main/scripts/eval_robomme.sh) with its default settings and SDPA attention. The model seed was set to 0, 7 or 42.
 
