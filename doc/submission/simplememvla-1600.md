@@ -72,9 +72,9 @@ Overall successes: 642/800 (seed 7), 641/800 (seed 42) and 633/800 (seed 0). The
 
 ### Training Disclosure
 
-1. **Does the model use extra training data?** No. Training uses only the official RoboMME training set: 1,600 demonstrations (100 per task, 768,897 frames at 20 Hz), converted to LeRobot v3 as [`yinchenghust/robomme_lerobot`](https://huggingface.co/datasets/yinchenghust/robomme_lerobot). The per-frame sub-task text in that dataset is used as language supervision. The only other pre-trained component is the public Qwen3.5-4B backbone.
-2. **Does the model use simulator rollouts?** No. The model is trained by supervised fine-tuning on the demonstrations only. Training uses no RL, DAgger, self-generated rollouts or tuning against benchmark episodes.
-3. **Does the model build on a previous RoboMME checkpoint?** No. The model is initialized from the base [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) backbone (`backbone_model_name_or_path` in the checkpoint config). It is not initialized from, distilled from or built on the released 3,200-episode `simplememvla_robomme` checkpoint or any other RoboMME policy.
+1. **Extra training data:** No. The model uses only the official 1,600 demos ([LeRobot conversion](https://huggingface.co/datasets/yinchenghust/robomme_lerobot)), and its backbone is Qwen3.5-4B.
+2. **Simulator rollouts:** No. Training is supervised fine-tuning on the demos only.
+3. **Builds on a previous RoboMME checkpoint:** No. The model is initialized from base Qwen3.5-4B.
 
 ### Training Details
 - **Backbone:** Qwen3.5-4B, fully fine-tuned (`freeze_backbone=False`), bf16.
