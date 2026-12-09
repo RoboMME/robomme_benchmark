@@ -3,7 +3,7 @@
 ### [Paper](https://arxiv.org/abs/2609.05533) | [Code](https://github.com/OpenBMB/SimpleMemVLA) | [Checkpoint](https://huggingface.co/yinchenghust/simplememvla_robomme_1600)
 
 ## Introduction
-The RoboMME team evaluated the public SimpleMemVLA checkpoint [`yinchenghust/simplememvla_robomme_1600`](https://huggingface.co/yinchenghust/simplememvla_robomme_1600). The SimpleMemVLA authors did not submit this entry. See the paper for method details.
+The RoboMME team evaluated the new SimpleMemVLA checkpoint [`yinchenghust/simplememvla_robomme_1600`](https://huggingface.co/yinchenghust/simplememvla_robomme_1600) and produced the results below.
 
 ## Results
 
@@ -60,8 +60,6 @@ The RoboMME team evaluated the public SimpleMemVLA checkpoint [`yinchenghust/sim
 </table>
 
 ### Training Disclosure
-
-Unknown, because the authors have not disclosed it. The only thing we can check is that the checkpoint's `stats.json` covers 1,600 episodes, the size of the official training set.
 
 1. **Extra training data:** Unknown.
 2. **Simulator rollouts:** Unknown.
