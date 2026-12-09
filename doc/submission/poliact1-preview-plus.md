@@ -17,7 +17,7 @@ PoliAct CA1 is a shared robot runtime that binds a natural-language instruction 
 
 | Setting  | Max Rollouts per task | Success           | Total development rollouts | Development API cost | Evaluation API cost |
 | ---      | ---:                   | ---:              | ---:                       | ---:                 | ---:                 |
-| `Hybrid` | 10                     | 394/800 (49.25%)  | 145                        | N/A                  | $250                 |
+| `Hybrid` | 10                     | 394/800 (49.25%)  | 145                        | $873                  | $250                 |
 
 
 
