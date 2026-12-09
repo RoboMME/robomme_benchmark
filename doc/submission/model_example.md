@@ -68,6 +68,17 @@ date, and label estimated or incomplete costs.
 </table>
 
 
+### Training Disclosure
+
+Answer all three questions. Pre-training data of public foundation models (for example, the VLM backbone) does not count as extra training data, but name the base model.
+
+1. **Does the model use extra training data?** Yes / No.
+   The official training set is 1,600 demonstrations (100 per task). If you used anything beyond it, disclose the source and size (episodes, frames or hours) and how the data was collected. Examples include extra demonstrations generated with RoboMME environments, other robot datasets and human teleoperation.
+2. **Does the model use simulator rollouts?** Yes / No.
+   This includes RL, DAgger, rejection-sampled self-generated demonstrations and any tuning against simulator results. If yes, disclose the rollout details: which splits and seeds were used (rollouts must not use `test` episodes), the number of rollouts and environment steps, and how the rollouts were used in training.
+3. **Does the model build on a previous RoboMME checkpoint?** Yes / No.
+   This includes initializing from, distilling from, or adding modules on top of a policy already trained on RoboMME (for example, a released leaderboard checkpoint used as a frozen base, initialization or teacher). If yes, name the checkpoint and include significant analysis: report the base checkpoint under the same protocol, and show where the gain comes from (for example, per-task deltas and ablations with and without your new component).
+
 ### Training Details
 
 Share any hyperparameters you would like to include.
