@@ -2,6 +2,8 @@
 
 ### [Website]() | [Paper]() | [Code]()
 
+**Submitter:** [Name of the submitting institution or organization]
+
 ## Introduction
 My cool model leverages a novel representation of historical keyframes and maintains a memory cache integrated with a diffusion policy.
 

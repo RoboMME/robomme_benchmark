@@ -89,6 +89,7 @@ applicable: no agentic development."
 
 [One paragraph: the model or agentic framework and its memory mechanism.]
 
+- **Submitter:** [Name of the submitting institution or organization]
 - **Track:** [Agentic / Non-Agentic].
 - **Code:** [Code](CODE_URL) · [Run instructions](RUN_INSTRUCTIONS_URL).
 - **Final evaluation solutions:** [Final solutions](SOLUTION_URL) / N/A (no agentic development).
