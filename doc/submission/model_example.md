@@ -68,6 +68,12 @@ date, and label estimated or incomplete costs.
 </table>
 
 
+### Training Disclosure
+
+1. **Extra training data** (beyond the official 1,600 demos)? Yes / No. If yes, give the source and size.
+2. **Simulator rollouts** (e.g., RL, DAgger, self-generated demos)? Yes / No. If yes, give the splits, seeds and rollout count. `test` episodes are not allowed.
+3. **Builds on a previous RoboMME checkpoint?** Yes / No. If yes, name it, report it under the same protocol, and show where the gain comes from.
+
 ### Training Details
 
 Share any hyperparameters you would like to include.
