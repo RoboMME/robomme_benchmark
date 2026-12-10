@@ -27,8 +27,8 @@ Each submission claims an improvement over SimpleMemVLA, so the comparison is ru
 
 | comparison | n | mean Δ | one-sided 95% CI | t | one-sided p | one-sided exact p |
 |---|---:|---:|---:|---:|---:|---:|
-| ZoeInside − SimpleMemVLA | 10 | +0.312 | [+0.020, +∞) | +1.959 | 0.041 | 0.0547 |
-| GR-SAC − SimpleMemVLA | 10 | +0.138 | [-0.236, +∞) | +0.675 | 0.258 | 0.2754 |
+| ZoeInside vs. SimpleMemVLA | 10 | +0.312 | [+0.020, +∞) | +1.959 | 0.041 | 0.0547 |
+| GR-SAC vs. SimpleMemVLA | 10 | +0.138 | [-0.236, +∞) | +0.675 | 0.258 | 0.2754 |
 
 Δ in percentage points. The lower bound is the quantity the data supports: a bound of +0.02 pp corresponds to 0.16 episodes out of 800.
 
@@ -44,8 +44,8 @@ Equivalence (TOST) against a margin of ±1 pp, stated in advance. One percentage
 
 | comparison | mean Δ | TOST p at ±1 pp |
 |---|---:|---:|
-| ZoeInside − SimpleMemVLA | +0.312 | 0.0010 |
-| GR-SAC − SimpleMemVLA | +0.138 | 0.0011 |
+| ZoeInside vs. SimpleMemVLA | +0.312 | 0.0010 |
+| GR-SAC vs. SimpleMemVLA | +0.138 | 0.0011 |
 
 At a ±0.5 pp margin the same test returns p = 0.135 for ZoeInside − SimpleMemVLA, p = 0.054 for GR-SAC − SimpleMemVLA.
 
