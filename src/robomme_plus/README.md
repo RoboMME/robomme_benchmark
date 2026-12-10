@@ -119,9 +119,11 @@ most 10 simulator starts per task, shared across all of its training seeds**.
      and [simulator](../robomme) may be used freely in every setting and do not
      count toward the Plus budget.
 
-3. **Submit the final code.** The RoboMME team re-runs it on all 800 tests, and the
-   leaderboard uses that run. Keep the policy unchanged during testing and clear its
-   memory between test episodes. If evaluation
+3. **Submit the final code.** The RoboMME team re-runs it on all 800 test episodes.
+   A policy may adapt during an episode, including by generating and executing code
+   online. Start each test episode with no information from previous test episodes.
+   If you use online evaluation results to optimize the policy at test time, report
+   which results you used and how they changed the policy. If evaluation
    calls a closed API or gated model, email the RoboMME team
    ([robomme2026@gmail.com](mailto:robomme2026@gmail.com)) with the PR link and prepare an API
    key with enough quota for 800 test episodes per submitted setting. Never post
