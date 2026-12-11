@@ -348,7 +348,10 @@ def open_gripper(planner):
 
 def flatten_info(info_batch):
     """Last values of columnar info; task_goal remains a list of alternatives."""
-    return {
+    flat = {
         key: value[-1] if isinstance(value, list) and value else value
         for key, value in info_batch.items()
     }
+    if 'dual_subgoals' in info_batch:
+        flat['dual_subgoals_list'] = info_batch['dual_subgoals']
+    return flat

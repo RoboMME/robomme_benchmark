@@ -314,6 +314,9 @@ class MoveCube(ExecutionTrials, StrictScene):
                 failure=self._failed,
             ),
         ]
+        for entry in (self.task_list[0], self.task_list[-1]):
+            entry.update(dual_segment=lambda: [self.cube, self.goal_site],
+                         dual_template='Move the cube at <> to the target at <> using the demonstrated method')
 
     def _solve_reference(self, env, planner):
         # Oracle recordings always contain one execution attempt, including

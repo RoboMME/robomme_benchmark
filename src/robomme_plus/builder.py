@@ -74,6 +74,8 @@ class BenchmarkEnvBuilder:
         mechanisms = self.mechanism_variations if mechanism_variations is None else mechanism_variations
         record = self.get_episode_metadata(episode_idx, mechanism_variations=mechanisms)
         enabled = self.perceptual_variations if perceptual_variations is None else perceptual_variations
+        if observation_options.get('include_dual_subgoals') and self.dataset != 'train':
+            raise ValueError('Dual oracle annotations are for training development only')
         return make_episode(
             self.env_id,
             seed=record["seed"],
@@ -82,6 +84,7 @@ class BenchmarkEnvBuilder:
             native_difficulty=record.get("native_difficulty"),
             episode_metadata=record,
             action_space=self.action_space,
+            training_study=self.dataset == 'train',
             gui_render=self.gui_render,
             perceptual_variations=enabled,
             mechanism_variations=mechanisms,

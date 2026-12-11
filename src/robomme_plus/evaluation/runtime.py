@@ -9,6 +9,7 @@ OBSERVATION_OPTIONS = frozenset(
         "include_wrist_camera_extrinsic",
         "include_front_camera_intrinsic",
         "include_wrist_camera_intrinsic",
+        "include_dual_subgoals",
     }
 )
 
@@ -22,6 +23,7 @@ def make_episode(
     native_difficulty=None,
     episode_metadata=None,
     action_space="waypoint",
+    training_study=False,
     gui_render=False,
     perceptual_variations=True,
     mechanism_variations=True,
@@ -36,6 +38,8 @@ def make_episode(
         raise TypeError("mechanism_variations must be a boolean")
     if action_space not in ACTION_SPACES:
         raise ValueError(f"action_space must be one of {ACTION_SPACES}")
+    if observation_options.get('include_dual_subgoals') and not training_study:
+        raise ValueError('Dual oracle annotations are for training development only')
     unknown = set(observation_options) - OBSERVATION_OPTIONS
     if unknown:
         raise TypeError(f"Unsupported observation options: {sorted(unknown)}")

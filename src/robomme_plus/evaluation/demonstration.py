@@ -34,7 +34,7 @@ def _tensor_to_numpy(value: Any, dtype: np.dtype) -> np.ndarray:
 
 
 from robomme_plus.evaluation.clock import ExecutionClock
-from robomme_plus.evaluation.grounding import fill_grounding, front_segmentation, subgoal_objects
+from robomme_plus.evaluation.grounding import fill_grounding, front_segmentation, frame_subgoals, planner_motion, subgoal_objects
 
 
 class DemonstrationWrapper(gym.Wrapper):
@@ -58,6 +58,7 @@ class DemonstrationWrapper(gym.Wrapper):
         include_wrist_camera_extrinsic=False,
         include_front_camera_intrinsic=False,
         include_wrist_camera_intrinsic=False,
+        include_dual_subgoals=False,
     ):
         self.execution_clock = ExecutionClock(episode_metadata)
         self._terminal_batch = None
@@ -69,6 +70,7 @@ class DemonstrationWrapper(gym.Wrapper):
         self.include_wrist_camera_extrinsic = include_wrist_camera_extrinsic
         self.include_front_camera_intrinsic = include_front_camera_intrinsic
         self.include_wrist_camera_intrinsic = include_wrist_camera_intrinsic
+        self.include_dual_subgoals = include_dual_subgoals
 
         super().__init__(env)
         # Tasks may declare a default perturbation; pass False to disable it.
@@ -109,6 +111,7 @@ class DemonstrationWrapper(gym.Wrapper):
                 "Reset seed differs from the supplied episode metadata"
             )
         # Reset latch state
+        self._subgoal_rules = None  # RoboMME-Plus subgoal rules restart with each episode
         # Reset non-demonstration step counter to avoid cross-episode accumulation
         self.execution_clock.reset()
         self._terminal_batch = None
@@ -365,6 +368,19 @@ class DemonstrationWrapper(gym.Wrapper):
             "simple_subgoal_online": subgoal_text,
             "grounded_subgoal_online": grounded_subgoal,
         }
+        if self.include_dual_subgoals:
+            from robomme_plus.subgoals.move_cube import tool_subgoals
+            from robomme_plus.subgoals.rules import LiveSubgoalRules
+            native = self.unwrapped
+            if getattr(self, '_subgoal_rules', None) is None:
+                self._subgoal_rules = LiveSubgoalRules(getattr(native, 'task_name', ''))
+            qpos = native.agent.robot.get_qpos()[0].cpu().numpy()
+            raw = frame_subgoals(native, obs)
+            new_info['dual_subgoals_raw'] = raw  # this frame only: what an action decision should use
+            active = getattr(native, '_annotation_planner_motion', None)
+            new_info['dual_subgoals'] = self._subgoal_rules(
+                tool_subgoals(native, obs, raw), active[0] if active else getattr(native, 'current_task_index', -1), qpos[:7], qpos[7:],
+                float(native.agent.tcp.pose.p.reshape(-1)[2]))
         if self.include_front_camera_intrinsic:
             _intr = _tensor_to_numpy(
                 obs["sensor_param"]["base_camera"]["intrinsic_cv"], np.float32
@@ -670,9 +686,7 @@ class DemonstrationWrapper(gym.Wrapper):
         self.task_list_length = len(tasks)
         logger.debug(f"Task list length: {self.task_list_length}")
 
-        demonstration_tasks = [
-            task for task in tasks if task.get("demonstration", False)
-        ]
+        demonstration_tasks = [(index, task) for index, task in enumerate(tasks) if task.get('demonstration', False)]
         self.non_demonstration_task_length = len(tasks) - len(demonstration_tasks)
         logger.debug(
             f"Non-demonstration task length: {self.non_demonstration_task_length}"
@@ -683,7 +697,7 @@ class DemonstrationWrapper(gym.Wrapper):
         # Iterate and execute each demonstration task: Set demonstration_record_traj=True, call task's solve(planner)
         # Wrap entire solve with _collect_dense_steps, monkey-patch planner.env.step,
         # to collect all env.step calls (including follow_path, direct env.step etc underlying paths)
-        for idx, task_entry in enumerate(demonstration_tasks):
+        for idx, (entry_index, task_entry) in enumerate(demonstration_tasks):
             self.unwrapped.demonstration_record_traj = True
             self._current_demo_task_screw_failed = False
             task_name = task_entry.get("name", f"Task {idx}")
@@ -699,7 +713,8 @@ class DemonstrationWrapper(gym.Wrapper):
 
             def _solve_task():
                 try:
-                    solve_result = solve_callable(self, planner)
+                    with planner_motion(self.unwrapped, entry_index, task_entry):
+                        solve_result = solve_callable(self, planner)
                 except ScrewPlanFailure as exc:
                     raise RuntimeError(f"Demonstration task '{task_name}' failed") from exc
                 if ((isinstance(solve_result, int) and solve_result == -1)

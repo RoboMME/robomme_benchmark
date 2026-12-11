@@ -346,6 +346,7 @@ class _TaskScene(MemoryTask):
             return {
                 "func": lambda: self._pattern_target_confirmed(index, phase),
                 "name": label,
+                "dual_segment": target,
                 "subgoal_segment": label,
                 "choice_label": label,
                 "demonstration": phase == "demonstration",
