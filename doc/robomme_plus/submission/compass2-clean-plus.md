@@ -1,4 +1,4 @@
-# COMPASS2 (Clean Meta-Skill) on RoboMME-Plus (self-evaluated)
+# COMPASS2 (Clean Meta-Skill) on RoboMME-Plus
 
 COMPASS2 extends COMPASS (*COMpiled Potentials for Action Selection and Steering*) to RoboMME-Plus. In this independent clean run (`clean-r10-v1`, study `compass2-clean-r10`), a coding agent starts each task from scratch using a single task-agnostic meta skill and base framework (`compass2-base-v2`) to write a task program that steers a frozen $\pi_{0.5}$ base policy (`pi05_baseline`, RoboMME checkpoint step 79999) inside a compiled 3D task field with premise checks and selective online field rebuilds. Memory mechanism: the episode's conditioning video and reset observation are compiled into an explicit episode-scoped task record (layout, tracked objects, counts, or order) maintained in program memory during the episode and cleared completely between episodes (fresh subprocess per episode).
 
@@ -10,7 +10,7 @@ COMPASS2 extends COMPASS (*COMpiled Potentials for Action Selection and Steering
 - **Paper / website / blog:** [COMPASS Paper (arXiv:2611.37941)](https://arxiv.org/abs/2611.37941) · [Website](https://compass-field.github.io/) (COMPASS2 is the RoboMME-Plus extension of COMPASS with selective online field rebuilds).
 - **Model / checkpoint:** Frozen base policy `pi05_baseline` step 79999 ([`Yinpei/pi05_baseline@80caa59a`](https://huggingface.co/Yinpei/pi05_baseline/tree/80caa59a), file `pi05_baseline/79999.zip`; no COMPASS2-specific weights trained on Plus); compile/rebuild API model `gpt-6.1-sol` (384 proxy requests across 800 test episodes); development coding agent Gemini 4 Neon (High).
 - **Parameters:** ~3.3B (frozen `pi05_baseline`; `gpt-6.1-sol` is an API model).
-- **Evaluated by:** Shanghai Jiao Tong University, Xiaomi Robotics (self-evaluation on all 800 test episodes; awaiting RoboMME Team verification).
+- **Evaluated by:** PENDING (awaiting RoboMME Team evaluation).
 
 ## Results
 
@@ -18,33 +18,31 @@ COMPASS2 extends COMPASS (*COMpiled Potentials for Action Selection and Steering
 
 | Setting | Max Rollouts per task | Success | Total development rollouts | Development API cost | Evaluation API cost |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `Hybrid` | 10 | 444/800 (55.50%) | 129 | ≈$250 | ≈$10 |
+| `Hybrid` | 10 | PENDING | 129 | ≈$250 | ≈$10 |
 
-Outcomes: 444 successes, 206 failures, 145 timeouts, and 5 simulator reset errors (all 5 on `MoveCube`, kept in the denominator).
+Outcomes: PENDING (successes, failures, and timeouts to be filled from the RoboMME Team's 800-episode evaluation).
 
 ### Per-task success
 
 | Suite | Task | `Hybrid` |
 | --- | --- | ---: |
-| Counting | BinFill | 38/50 (76.00%) |
-| Counting | PickXtimes | 31/50 (62.00%) |
-| Counting | SwingXtimes | 48/50 (96.00%) |
-| Counting | StopCube | 43/50 (86.00%) |
-| Permanence | VideoUnmask | 25/50 (50.00%) |
-| Permanence | VideoUnmaskSwap | 33/50 (66.00%) |
-| Permanence | ButtonUnmask | 31/50 (62.00%) |
-| Permanence | ButtonUnmaskSwap | 7/50 (14.00%) |
-| Reference | PickHighlight | 14/50 (28.00%) |
-| Reference | VideoRepick | 46/50 (92.00%) |
-| Reference | VideoPlaceButton | 29/50 (58.00%) |
-| Reference | VideoPlaceOrder | 32/50 (64.00%) |
-| Imitation | MoveCube | 1/50 (2.00%) |
-| Imitation | InsertPeg | 0/50 (0.00%) |
-| Imitation | PatternLock | 39/50 (78.00%) |
-| Imitation | RouteStick | 27/50 (54.00%) |
-| **Overall** | **All tasks** | **444/800 (55.50%)** |
-
-Suite averages: Counting 160/200 (80.00%), Permanence 96/200 (48.00%), Reference 121/200 (60.50%), Imitation 67/200 (33.50%).
+| Counting | BinFill | PENDING |
+| Counting | PickXtimes | PENDING |
+| Counting | SwingXtimes | PENDING |
+| Counting | StopCube | PENDING |
+| Permanence | VideoUnmask | PENDING |
+| Permanence | VideoUnmaskSwap | PENDING |
+| Permanence | ButtonUnmask | PENDING |
+| Permanence | ButtonUnmaskSwap | PENDING |
+| Reference | PickHighlight | PENDING |
+| Reference | VideoRepick | PENDING |
+| Reference | VideoPlaceButton | PENDING |
+| Reference | VideoPlaceOrder | PENDING |
+| Imitation | MoveCube | PENDING |
+| Imitation | InsertPeg | PENDING |
+| Imitation | PatternLock | PENDING |
+| Imitation | RouteStick | PENDING |
+| **Overall** | **All tasks** | **PENDING** |
 
 ## Method details
 
