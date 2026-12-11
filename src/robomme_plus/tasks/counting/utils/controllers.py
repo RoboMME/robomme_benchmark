@@ -337,6 +337,7 @@ class CountingController:
             name,
             template,
         )
+        env.current_segment_online = segment
         env.current_task_solve = env.task_list[0].get("solve")
         env.current_task_specialflag = None
         env.current_task_index = 0

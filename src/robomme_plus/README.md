@@ -74,6 +74,9 @@ Training seeds and episode settings are in
 Test settings are in [`env_metadata/test/`](env_metadata/test).
 Use `dataset="train"` or `dataset="test"` with `BenchmarkEnvBuilder`.
 The [data guide](../../doc/robomme_plus/plus_training_data_format.md) describes fields and mappings.
+Per-frame planner/online language subgoals (simple, front-camera and front+wrist grounded) are in each
+dataset's `subgoals/` folder and can be produced live with `include_dual_subgoals=True`; see
+[subgoals](../../doc/robomme_plus/subgoals.md).
 
 ## Evaluation protocol
 

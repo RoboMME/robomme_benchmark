@@ -92,6 +92,9 @@ Parquet file and front/wrist H264 videos. Each row corresponds to one H5 timeste
 | `episode_index`, `frame_index`, `timestamp`, `index` | Episode, local frame, seconds and global row |
 | `next.done` | True only on the last row |
 
+Updated planner and online subgoals, with front and front+wrist grounding, are in each dataset's
+`subgoals/` folder (one JSON line per frame). See [subgoals](subgoals.md).
+
 `meta/native_action_format.json` describes how native commands are packed.
 LeRobot omits depth, camera extrinsics, observed TCP poses and waypoints; use H5 for
 these. H264 video is lossy, so its frames are not pixel-identical to the H5 RGB arrays.

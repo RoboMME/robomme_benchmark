@@ -569,6 +569,7 @@ class _TaskScene(MemoryTask):
                 "solve": lambda env, planner, t=current_target: solve_swingonto(
                     env, planner, target=t, record_swing_qpos=True
                 ),
+                "dual_segment": current_target,
             }
         )
         for i, current_target in enumerate(self.selected_buttons[1:]):
@@ -590,6 +591,7 @@ class _TaskScene(MemoryTask):
                     "subgoal_segment": task_name,
                     "choice_label": task_name,
                     "demonstration": True,
+                    "dual_segment": current_target,
                     "failure_reason": "wrong_drawing_target",
                     "failure_func": (
                         lambda expected=current_target, last=prev_target: (
@@ -647,6 +649,7 @@ class _TaskScene(MemoryTask):
                 "func": self._accept_route_start,
                 "name": "move to the starting target",
                 "subgoal_segment": "move to the starting target",
+                "dual_segment": self.selected_buttons[0],
                 "choice_label": "move to the starting target",
                 "demonstration": False,
                 "failure_reason": "wrong_drawing_target",
@@ -679,6 +682,7 @@ class _TaskScene(MemoryTask):
                     "subgoal_segment": task_name,
                     "choice_label": task_name,
                     "demonstration": False,
+                    "dual_segment": current_target,
                     "failure_reason": "wrong_drawing_target",
                     "failure_func": (
                         lambda expected=current_target, last=prev_target: [
