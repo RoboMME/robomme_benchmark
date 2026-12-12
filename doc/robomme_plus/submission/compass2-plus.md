@@ -1,4 +1,4 @@
-# COMPASS2 on RoboMME-Plus
+# COMPASS2 on RoboMME-Plus (self-evaluated)
 
 COMPASS2 extends COMPASS (*COMpiled Potentials for Action Selection and Steering*) to RoboMME-Plus. For each task, a coding agent writes a task program that runs a frozen $\pi_{0.5}$ base policy (`pi05_baseline`, RoboMME checkpoint step 79999) inside a compiled 3D task field: the program perceives the scene from public RGB-D observations and camera calibration, makes one or a few structured VLM/LLM calls ("compile") on the conditioning video and reset observation, and steers the frozen policy online with field primitives, premise checks, and selective online field rebuilds only when scene assumptions break. Memory mechanism: the conditioning video and reset observation are compiled into an explicit episode-scoped task record (layout, tracked object identities, counts, or order) maintained in program memory during the episode and cleared completely between episodes (fresh subprocess per episode).
 
@@ -10,7 +10,7 @@ COMPASS2 extends COMPASS (*COMpiled Potentials for Action Selection and Steering
 - **Paper / website / blog:** [COMPASS Paper (arXiv:2611.37941)](https://arxiv.org/abs/2611.37941) · [Website](https://compass-field.github.io/) (COMPASS2 is the RoboMME-Plus extension of COMPASS with selective online field rebuilds).
 - **Model / checkpoint:** Frozen base policy `pi05_baseline` step 79999 ([`Yinpei/pi05_baseline@80caa59a`](https://huggingface.co/Yinpei/pi05_baseline/tree/80caa59a), file `pi05_baseline/79999.zip`; no COMPASS2-specific weights trained on Plus); compile/rebuild API model `gpt-6.1-sol`; development coding agent Claude Opus 5.5.
 - **Parameters:** ~3.3B (frozen `pi05_baseline`; `gpt-6.1-sol` is an API model).
-- **Evaluated by:** PENDING (awaiting RoboMME Team evaluation).
+- **Evaluated by:** Shanghai Jiao Tong University, Xiaomi Robotics (self-evaluation on all 800 test episodes; awaiting RoboMME Team verification).
 
 ## Results
 
@@ -18,31 +18,33 @@ COMPASS2 extends COMPASS (*COMpiled Potentials for Action Selection and Steering
 
 | Setting | Max Rollouts per task | Success | Total development rollouts | Development API cost | Evaluation API cost |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `Hybrid` | 10 | PENDING | 97 | ≈$970 | ≈$20 |
+| `Hybrid` | 10 | 508/800 (63.50%) | 97 | ≈$970 | ≈$20 |
 
-Outcomes: PENDING (successes, failures, and timeouts to be filled from the RoboMME Team's 800-episode evaluation).
+Outcomes: 508 successes, 162 failures, 128 timeouts, and 2 errors (10 infrastructure-interrupted `VideoUnmaskSwap` episodes from `vus_v3_test` were completed on the identical frozen tag `vus-plus-v3` in `vus_v3b_test`; counting those 10 interrupted episodes as non-successes gives 502/800 = 62.75%).
 
 ### Per-task success
 
 | Suite | Task | `Hybrid` |
 | --- | --- | ---: |
-| Counting | BinFill | PENDING |
-| Counting | PickXtimes | PENDING |
-| Counting | SwingXtimes | PENDING |
-| Counting | StopCube | PENDING |
-| Permanence | VideoUnmask | PENDING |
-| Permanence | VideoUnmaskSwap | PENDING |
-| Permanence | ButtonUnmask | PENDING |
-| Permanence | ButtonUnmaskSwap | PENDING |
-| Reference | PickHighlight | PENDING |
-| Reference | VideoRepick | PENDING |
-| Reference | VideoPlaceButton | PENDING |
-| Reference | VideoPlaceOrder | PENDING |
-| Imitation | MoveCube | PENDING |
-| Imitation | InsertPeg | PENDING |
-| Imitation | PatternLock | PENDING |
-| Imitation | RouteStick | PENDING |
-| **Overall** | **All tasks** | **PENDING** |
+| Counting | BinFill | 43/50 (86.00%) |
+| Counting | PickXtimes | 34/50 (68.00%) |
+| Counting | SwingXtimes | 37/50 (74.00%) |
+| Counting | StopCube | 36/50 (72.00%) |
+| Permanence | VideoUnmask | 29/50 (58.00%) |
+| Permanence | VideoUnmaskSwap | 24/50 (48.00%) |
+| Permanence | ButtonUnmask | 42/50 (84.00%) |
+| Permanence | ButtonUnmaskSwap | 28/50 (56.00%) |
+| Reference | PickHighlight | 26/50 (52.00%) |
+| Reference | VideoRepick | 34/50 (68.00%) |
+| Reference | VideoPlaceButton | 29/50 (58.00%) |
+| Reference | VideoPlaceOrder | 33/50 (66.00%) |
+| Imitation | MoveCube | 8/50 (16.00%) |
+| Imitation | InsertPeg | 18/50 (36.00%) |
+| Imitation | PatternLock | 46/50 (92.00%) |
+| Imitation | RouteStick | 41/50 (82.00%) |
+| **Overall** | **All tasks** | **508/800 (63.50%)** |
+
+Suite averages: Counting 150/200 (75.00%), Permanence 123/200 (61.50%), Reference 122/200 (61.00%), Imitation 113/200 (56.50%).
 
 ## Method details
 
