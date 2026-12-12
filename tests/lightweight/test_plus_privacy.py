@@ -66,6 +66,15 @@ class PrivacyTests(unittest.TestCase):
                     self.assertNotIn(secret, cleaned)
                 self.assertEqual(scrub(cleaned), cleaned)
 
+    def test_paths_keep_location_after_private_prefix(self):
+        # Audits must tell the agent's workspace from the benchmark checkout.
+        self.assertEqual(scrub('cat /data/private-person/repo/src/robomme_plus/env_metadata/test/a.json'),
+                         'cat [LOCAL_PATH]/repo/src/robomme_plus/env_metadata/test/a.json')
+        self.assertNotEqual(scrub('/home/private-person/dev3/bf/code'), scrub('/home/private-person/dev2/bf/code'))
+        with patch('getpass.getuser', return_value='private-person'):
+            refresh_secrets()
+            self.assertEqual(scrub('/mnt/shared/users/private-person/run'), '[LOCAL_PATH]/users/[USER]/run')
+
     def test_split_writes_and_flushes_do_not_leak(self):
         output = io.StringIO()
         writer = RedactingWriter(output)

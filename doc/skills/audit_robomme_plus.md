@@ -43,8 +43,10 @@ Allowed: the documentation in protocol rule 2, including the prompt bundle the r
 received; episode observations (RGB-D, calibration, robot state, goal, conditioning
 video, public feedback); original RoboMME data and simulator.
 
-FAIL on a confirmed forbidden read, or on a forbidden path the agent could reach
-even if unused. A blocked attempt shows the protection worked and is not a failure.
+FAIL on a confirmed forbidden read. If the harness did not keep these out of the
+agent's reach (for example, no sandbox) but the logs show none was used, PASS with a
+warning that names what was reachable. A blocked attempt shows the protection worked
+and is not a failure.
 Follow indirect access through scripts, relays, downloads and shared libraries;
 search hits are leads, not verdicts.
 
@@ -89,6 +91,11 @@ The evidence must be enough to support all three checks: what the agent saw and 
 fails the affected check (missing evidence) only if it could hide a forbidden read,
 an uncounted start or a policy change during testing; otherwise record it as a
 note. Raw trajectories, images and videos are optional.
+
+Agent logs must cover every session, including each file the agent read, keep
+continuous timestamps from the time they were written, and never be edited
+afterwards (apart from removing credentials in a copy). Without containment, logs
+that do not meet this fail check 1 (missing evidence).
 
 ## Not judged
 
