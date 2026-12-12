@@ -6,6 +6,7 @@ Loads recorded actions from record_dataset_<Task>.h5, steps the environment
 import os
 os.environ["CUDA_VISIBLE_DEVICES"] = "1"
 
+from contextlib import closing
 import json
 from pathlib import Path
 from typing import Any, Dict, Literal, Union
@@ -216,31 +217,35 @@ def process_episode(
     print(f"Task goal: {task_goal}")
     print(f"Total actions after dedup: {len(action_sequence)}")
 
-    obs, _ = env.reset()
-    frames = _extract_frames(
-        obs, is_video_demo_fn=lambda i, n=len(obs["front_rgb_list"]): i < n - 1
-    )
+    with closing(env):
+        try:
+            obs, _ = env.reset()
+        except Exception as exc:
+            print(f"Reset error | task_id: {task_id} | episode: {episode_idx}: {exc}")
+            return
+        frames = _extract_frames(
+            obs, is_video_demo_fn=lambda i, n=len(obs["front_rgb_list"]): i < n - 1
+        )
 
-    outcome = "unknown"
-    for seq_idx, action in enumerate(action_sequence):
-        obs, _, terminated, truncated, info = env.step(action)
-        if info.get("status") == "error":
-            # FailAwareWrapper returns no observation for a failed step.
-            outcome = "error"
-            print(f"Error at seq_idx {seq_idx}: {info.get('error_message')}")
-            break
-        frames.extend(_extract_frames(obs))
+        outcome = "unknown"
+        for seq_idx, action in enumerate(action_sequence):
+            obs, _, terminated, truncated, info = env.step(action)
+            if info.get("status") == "error":
+                # FailAwareWrapper returns no observation for a failed step.
+                outcome = "error"
+                print(f"Error at seq_idx {seq_idx}: {info.get('error_message')}")
+                break
+            frames.extend(_extract_frames(obs))
 
-        if GUI_RENDER:
-            env.render()
-        if terminated or truncated:
-            outcome = info.get("status", "unknown")
-            print(
-                f"Outcome: {outcome} | task_id: {task_id} | episode: {episode_idx}"
-            )
-            break
+            if GUI_RENDER:
+                env.render()
+            if terminated or truncated:
+                outcome = info.get("status", "unknown")
+                print(
+                    f"Outcome: {outcome} | task_id: {task_id} | episode: {episode_idx}"
+                )
+                break
 
-    env.close()
     path = _save_video(frames, task_id, episode_idx, task_goal, outcome, action_space_type)
     print(f"Saved video to {path}\n")
 
