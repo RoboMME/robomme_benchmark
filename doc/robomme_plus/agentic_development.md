@@ -73,6 +73,8 @@ guarantee four things:
    container or sandbox without this repository, without the installed
    `robomme_plus` package and without `env_metadata/test/`. Check from inside the
    sandbox: `python -c "import robomme_plus"` must fail and the repo path must not exist.
+   Without a sandbox, the audit can pass only with a warning, and only if the logs
+   show nothing forbidden was read.
 2. **The agent reads only the public documents:** the Markdown files in
    [`scripts/plus_eval/benchmark_io/prompts/current/`](../../scripts/plus_eval/benchmark_io/prompts/current/),
    the [data format](plus_training_data_format.md) and this guide. Give nothing else.
@@ -80,9 +82,10 @@ guarantee four things:
    trusted process outside the sandbox and give the agent only tools to check
    status, reset, observe, step and close. All workers share one record. With
    `benchmark_io`, this is `TrainingSession` ([reference below](#simulator-interface)).
-4. **Everything is logged:** every prompt, response, tool call and output, and a
-   saved copy of the code before each reset, identified by a revision ID (for
-   example, its hash).
+4. **Everything is logged:** every prompt, response, tool call and output
+   (including each file read), with continuous timestamps and never edited
+   afterwards, and a saved copy of the code before each reset, identified by a
+   revision ID (for example, its hash).
 
 For a complete example, see ASPIRE's isolated worker,
 [`aspire/isolated.py`](../../scripts/plus_eval/agentic_methods/aspire/isolated.py).

@@ -6,6 +6,7 @@ logs: ``python privacy.py filter < server-output``. It does not inspect images.
 from __future__ import annotations
 
 import argparse
+import getpass
 import io
 import json
 import os
@@ -35,6 +36,7 @@ _PATH = re.compile(r"(?<![\w/.\]-])(?:/(?:home|Users|nfs|mnt|media|root|tmp|priv
 _OTHER_PATH = re.compile(r"(?<![\w/:.\]-])/(?!api(?:/|\b)|files(?:/|\b))[A-Za-z0-9_.-]+(?:/[^\s\"'<>\[\]{},;:()]+)+")
 _SECRETS = ()
 _HOSTS = ()
+_USERS = ()
 
 
 def sensitive_key(key):
@@ -44,11 +46,28 @@ def sensitive_key(key):
 
 def refresh_secrets():
     """Snapshot credential environment variables without recording their values."""
-    global _SECRETS, _HOSTS
+    global _SECRETS, _HOSTS, _USERS
     values = {v for k, v in os.environ.items() if sensitive_key(k) and len(v) >= 4}
     _SECRETS = tuple(sorted({form for value in values for form in
                             (value, quote(value, safe=""), quote_plus(value), json.dumps(value)[1:-1])}, key=len, reverse=True))
     _HOSTS = tuple(h for h in {socket.gethostname(), socket.getfqdn()} if h not in {"localhost", ""} and len(h) > 3)
+    try:
+        _USERS = tuple(u for u in {getpass.getuser()} if len(u) >= 3)
+    except Exception:
+        _USERS = ()
+
+
+def _local_path(match):
+    """Hide the root and user/mount segment, keep the rest so audits can tell paths apart.
+
+    ``/home/alice/proj/src/x.py`` becomes ``[LOCAL_PATH]/proj/src/x.py``. Windows, UNC
+    and ``~`` paths are replaced whole.
+    """
+    text = match.group()
+    if not text.startswith("/"):
+        return LOCAL_PATH
+    rest = [("[USER]" if part in _USERS else part) for part in text.split("/")[3:]]
+    return "/".join([LOCAL_PATH, *rest]) if rest else LOCAL_PATH
 
 
 def _url(match):
@@ -77,8 +96,8 @@ def scrub(value):
         urls.append(_url(match))
         return f"\x00URL{len(urls)-1}\x00"
     text = _URL.sub(protect, text)
-    text = _PATH.sub(LOCAL_PATH, text)
-    text = _OTHER_PATH.sub(LOCAL_PATH, text)
+    text = _PATH.sub(_local_path, text)
+    text = _OTHER_PATH.sub(_local_path, text)
     text = re.sub(r"(?im)(\b(?:cookie|set-cookie)\s*:\s*)[^\r\n]+", lambda m: m[1] + REDACTED, text)
     text = _ASSIGNMENT.sub(lambda m: m[1] + '"' + REDACTED + '"', text)
     for i, url in enumerate(urls):
