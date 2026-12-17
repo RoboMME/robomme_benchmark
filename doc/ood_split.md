@@ -94,23 +94,27 @@ Source code:
 - FrameSamp+Modul: [RoboMME/robomme_policy_learning](https://github.com/RoboMME/robomme_policy_learning/tree/ac846a9a4aec841e483b1dc5d620dfe426bde853).
 - SimpleMemVLA: [OpenBMB/SimpleMemVLA](https://github.com/OpenBMB/SimpleMemVLA).
 - PonderPounce: [worv-ai/PonderPounce](https://github.com/worv-ai/PonderPounce/tree/723df35762bb641e1d520e4fa9359b98644adc21).
+- GPS-VLA: [kumarmanas/GPS-VLA](https://github.com/kumarmanas/GPS-VLA/tree/6ccf46f) (checkpoints `gps_vla_1x/119999` and, with
+  extra training data, `gps_vla/109999` from [manasmishra/GPS-VLA](https://huggingface.co/manasmishra/GPS-VLA)). Evaluated by the
+  authors with three model seeds (7, 17, 27); its entries pool the three runs, so each task has 60 episodes and the
+  overall row 960.
 
-| Task | FrameSamp+Modul | SimpleMemVLA | PonderPounce | Embodied-Astra |
-|---|---:|---:|---:| ---: |
-| BinFill | 0/20 | 2/20 | 0/20 | 20/20 |
-| ButtonUnmask | 0/20 | 20/20 | 18/20 | 19/20 |
-| ButtonUnmaskSwap | 1/20 | 5/20 | 2/20 | 17/20 |
-| InsertPeg | 0/20 | 12/20 | 0/20 | 19/20 |
-| MoveCube | 13/20 | 19/20 | 11/20 | 3/20 |
-| PatternLock | 0/20 | 0/20 | 0/20 | 20/20 |
-| PickHighlight | 0/20 | 4/20 | 2/20 | 9/20 |
-| PickXtimes | 0/20 | 0/20 | 18/20 | 20/20 |
-| RouteStick | 0/20 | 10/20 | 1/20 | 20/20 |
-| StopCube | 0/20 | 0/20 | 0/20 | 10/20 |
-| SwingXtimes | 0/20 | 4/20 | 5/20 | 19/20 |
-| VideoPlaceButton | 5/20 | 9/20 | 9/20 | 20/20 |
-| VideoPlaceOrder | 4/20 | 6/20 | 4/20 | 20/20 |
-| VideoRepick | 0/20 | 0/20 | 7/20 | 20/20 |
-| VideoUnmask | 0/20 | 19/20 | 17/20 | 14/20 |
-| VideoUnmaskSwap | 3/20 | 2/20 | 6/20 | 19/20 |
-| **Overall** | 26/320 (8.1%) | 112/320 (35.0%) | 100/320 (31.2%) | 269/320 (84.06%) |
+| Task | FrameSamp+Modul | SimpleMemVLA | PonderPounce | GPS-VLA | GPS-VLA (extra data) | Embodied-Astra |
+|---|---:|---:|---:|---:|---:|---:|
+| BinFill | 0/20 | 2/20 | 0/20 | 4/60 | 4/60 | 20/20 |
+| ButtonUnmask | 0/20 | 20/20 | 18/20 | 40/60 | 39/60 | 19/20 |
+| ButtonUnmaskSwap | 1/20 | 5/20 | 2/20 | 37/60 | 43/60 | 17/20 |
+| InsertPeg | 0/20 | 12/20 | 0/20 | 13/60 | 38/60 | 19/20 |
+| MoveCube | 13/20 | 19/20 | 11/20 | 46/60 | 40/60 | 3/20 |
+| PatternLock | 0/20 | 0/20 | 0/20 | 0/60 | 0/60 | 20/20 |
+| PickHighlight | 0/20 | 4/20 | 2/20 | 6/60 | 6/60 | 9/20 |
+| PickXtimes | 0/20 | 0/20 | 18/20 | 58/60 | 57/60 | 20/20 |
+| RouteStick | 0/20 | 10/20 | 1/20 | 0/60 | 0/60 | 20/20 |
+| StopCube | 0/20 | 0/20 | 0/20 | 7/60 | 3/60 | 10/20 |
+| SwingXtimes | 0/20 | 4/20 | 5/20 | 5/60 | 12/60 | 19/20 |
+| VideoPlaceButton | 5/20 | 9/20 | 9/20 | 25/60 | 23/60 | 20/20 |
+| VideoPlaceOrder | 4/20 | 6/20 | 4/20 | 20/60 | 20/60 | 20/20 |
+| VideoRepick | 0/20 | 0/20 | 7/20 | 37/60 | 40/60 | 20/20 |
+| VideoUnmask | 0/20 | 19/20 | 17/20 | 45/60 | 47/60 | 14/20 |
+| VideoUnmaskSwap | 3/20 | 2/20 | 6/20 | 59/60 | 56/60 | 19/20 |
+| **Overall** | 26/320 (8.1%) | 112/320 (35.0%) | 100/320 (31.2%) | 402/960 (41.88%) | 428/960 (44.58%) | 269/320 (84.06%) |
