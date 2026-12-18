@@ -158,6 +158,46 @@ class PrivacyTests(unittest.TestCase):
             self.assertEqual((root / 'frame.png').read_bytes(), b'unchanged media')
             self.assertEqual(json.loads((root / 'events.jsonl').read_text())['input_tokens'], 5)
 
+    def test_base64_payload_fields_are_kept_and_everything_else_unchanged(self):
+        # Valid base64 whose alphabet forms path-like runs ("+/var/...", "+/xOc/...") that the path patterns match.
+        blob = 'AAAA+/var/AAAA+/xOc88Smce6/XCbbG/aJC+1CS2Caa7F2uZ' * 8
+        self.assertNotEqual(scrub(blob), blob)  # the reason for the exemption
+        record = {
+            'message': {'content': [
+                {'type': 'thinking', 'thinking': '', 'signature': blob},
+                {'type': 'tool_result', 'content': [
+                    {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/png', 'data': blob}}]},
+                {'type': 'redacted_thinking', 'data': blob},
+                {'type': 'text', 'text': 'read /home/private-person/run/notes.md'}]},
+            'delta': {'type': 'signature_delta', 'signature': blob},
+            'toolUseResult': {'type': 'image', 'file': {'base64': blob, 'type': 'image/png'}},
+            # same blob outside a payload field, and malformed values in payload fields: scrubbed as before
+            'note': blob, 'other': {'type': 'text', 'data': blob},
+            'bad': {'type': 'base64', 'data': '/home/private-person/x.png'},
+            'Authorization': 'arbitrary opaque credential'}
+        clean = sanitize(record)
+        content = clean['message']['content']
+        self.assertEqual(content[0]['signature'], blob)
+        self.assertEqual(content[1]['content'][0]['source']['data'], blob)
+        self.assertEqual(content[2]['data'], blob)
+        self.assertEqual(clean['delta']['signature'], blob)
+        self.assertEqual(clean['toolUseResult']['file']['base64'], blob)
+        self.assertEqual(content[3]['text'], scrub('read /home/private-person/run/notes.md'))
+        self.assertEqual(clean['note'], scrub(blob))
+        self.assertEqual(clean['other']['data'], scrub(blob))
+        self.assertNotIn('private-person', clean['bad']['data'])
+        self.assertNotIn('opaque credential', json.dumps(clean))
+        # Payload records sanitize idempotently, so a verifying audit after --apply finds nothing left
+        # ('note'/'other' keep the unchanged pre-existing scrub of base64-like text outside payload fields).
+        payloads = {key: item for key, item in record.items() if key not in ('note', 'other')}
+        once = sanitize(payloads)
+        self.assertEqual(sanitize(once), once)
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root, 'session.jsonl')
+            path.write_text(json.dumps(payloads) + '\n')
+            self.assertEqual(sanitize_tree(root, apply=True)['files_changed'], 1)
+            self.assertEqual(sanitize_tree(root)['files_needing_redaction'], 0)
+            self.assertEqual(json.loads(path.read_text())['toolUseResult']['file']['base64'], blob)
 
 
 if __name__ == '__main__':
