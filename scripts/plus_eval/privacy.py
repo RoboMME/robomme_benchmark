@@ -6,6 +6,8 @@ logs: ``python privacy.py filter < server-output``. It does not inspect images.
 from __future__ import annotations
 
 import argparse
+import base64
+import binascii
 import getpass
 import io
 import json
@@ -126,9 +128,35 @@ def safe_items(value):
         yield name, REDACTED if sensitive_key(key) else item
 
 
+# Opaque base64 payloads of model/agent logs, identified by their position in the record: content blocks
+# {"type": "base64", "data": ...} (images, documents), {"type": "redacted_thinking", "data": ...}, thinking
+# signatures ({"type": "thinking" | "signature_delta", "signature": ...}) and file payloads
+# {"type": "<mime>/<subtype>", "base64": ...} (Claude Code tool results). They carry no readable paths or
+# credentials, but their alphabet (A-Z a-z 0-9 + / =) lets the path patterns match inside them and corrupt them.
+_BASE64_FIELDS = (("data", lambda kind: kind in ("base64", "redacted_thinking")),
+                  ("signature", lambda kind: kind in ("thinking", "signature_delta")),
+                  ("base64", lambda kind: "/" in kind))
+
+
+def opaque_base64(record, key, item):
+    """True for a well-formed base64 value in one of the payload fields above; such values are kept as is."""
+    kind = record.get("type")
+    if not isinstance(item, str) or not isinstance(kind, str) or len(item) % 4:
+        return False
+    if not any(key == name and match(kind) for name, match in _BASE64_FIELDS):
+        return False
+    try:
+        base64.b64decode(item, validate=True)
+    except (binascii.Error, ValueError):
+        return False
+    return True
+
+
 def sanitize(value):
     if isinstance(value, dict):
-        return {key: sanitize(item) for key, item in safe_items(value)}
+        keep = {key for key, item in value.items() if opaque_base64(value, key, item)}
+        return {key: item if raw in keep else sanitize(item)
+                for (key, item), raw in zip(safe_items(value), value)}
     if isinstance(value, (tuple, list)):
         return [sanitize(item) for item in value]
     if isinstance(value, (str, Path)):
