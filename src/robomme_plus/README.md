@@ -46,17 +46,20 @@ For PR acceptance and leaderboard inclusion:
 - **Code and checkpoints:** publicly release runnable code, all method-specific
   weights and the final programs and prompts at fixed revisions, with setup and
   evaluation instructions.
-- **Agentic development:** also release the final solutions used for testing and
-  the full development record: text logs, every code and prompt version, and every
-  simulator start, including failed and interrupted work. Videos, images and raw
-  trajectories are optional.
-- **Evaluation access:** if testing needs a closed API or gated model, email
-  [robomme2026@gmail.com](mailto:robomme2026@gmail.com) with the PR link and
-  provide an API key with enough quota for **800 episodes per submitted setting**
-  ([rule 3](#evaluation-protocol)).
+- **Agentic development:** also release the final solutions used for testing, a
+  runnable development harness, and the full development record: text logs, every
+  code and prompt version, and every simulator start, including failed and
+  interrupted work. Videos, images and raw trajectories are optional. Name the
+  development backbone and the testing backbone.
+- **Evaluation access:** if development or testing needs a closed API or gated
+  model, email [robomme2026@gmail.com](mailto:robomme2026@gmail.com) with the PR
+  link and provide API keys with enough quota, per submitted setting, for
+  **development on all 16 tasks** (agentic development only) plus **800 test
+  episodes** ([rule 3](#evaluation-protocol)).
 
 Use the [submission template](../../doc/robomme_plus/submission/model_example_plus.md).
-The RoboMME team verifies all 800 tests before leaderboard inclusion.
+The RoboMME team verifies all 800 tests before leaderboard inclusion and, for
+agentic development, re-runs development on selected or all tasks.
 
 ## Splits and training data
 
@@ -126,16 +129,19 @@ most 10 simulator starts per task, shared across all of its training seeds**.
    A policy may adapt during an episode, including by generating and executing code
    online. Start each test episode with no information from previous test episodes.
    If you use online evaluation results to optimize the policy at test time, report
-   which results you used and how they changed the policy. If evaluation
-   calls a closed API or gated model, email the RoboMME team
-   ([robomme2026@gmail.com](mailto:robomme2026@gmail.com)) with the PR link and prepare an API
-   key with enough quota for 800 test episodes per submitted setting. Never post
-   keys in the PR.
+   which results you used and how they changed the policy. For agentic development,
+   also submit the development harness: the RoboMME team re-runs development on
+   selected or all tasks in the same setting and budget, and tests the programs it
+   produces. If development or evaluation calls a closed API or gated model, email
+   the RoboMME team ([robomme2026@gmail.com](mailto:robomme2026@gmail.com)) with the
+   PR link and prepare API keys with enough quota, per submitted setting, for
+   development on all 16 tasks plus 800 test episodes. Never post keys in the PR.
 
 4. **Report resource usage.** Report the setting, the demonstrations used, the
-   rollout budget, the rollouts actually used per task, and estimated development
-   and evaluation API costs in USD. A reasonable estimate is enough. Compare methods
-   only under the same setting and budget.
+   rollout budget, the rollouts actually used per task, the development and testing
+   backbones, and estimated development and inference API costs in USD. A
+   reasonable estimate is enough. Compare methods only under the same setting and
+   budget.
 
 Evaluate all **50 test episodes per task (800 total)** with the default variations
 and step limits. Only `status == "success"` counts as a success; failures, timeouts
