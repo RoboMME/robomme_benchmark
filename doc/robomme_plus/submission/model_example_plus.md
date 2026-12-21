@@ -9,10 +9,10 @@ settings; results with other budgets are optional.
 
 Report success rates as percentages with two decimal places. Only a simulator
 success counts; failures, timeouts, early stops by the model and errors stay in
-the denominator. Estimate API costs in USD, separately for development and
-evaluation. A rough estimate is enough, for example rounded to the nearest $10 and
-without local compute. Write N/A when no paid API is used, and PENDING for scores
-and costs the RoboMME team has not yet verified.
+the denominator. Estimate API costs in USD; a rough estimate is enough, for
+example rounded to the nearest $10 and without local compute. Write N/A when no
+paid API is used, and PENDING for scores and costs the RoboMME team has not yet
+verified.
 
 ## What to submit
 
@@ -31,6 +31,7 @@ solutions and development logs.
 | Code and checkpoints | Every submission | Public runnable code and all method-specific checkpoints at fixed revisions, including prompts, tools, dependencies and installation/evaluation commands; methods without learned weights provide their final programs and prompts |
 | Method description | Every submission | At least one public paper, blog post or project website explaining the method |
 | Final evaluation solutions | Agentic development | Public final task programs, prompts, skills and tools, with their dependency versions and evaluation commands |
+| Development harness | Agentic development | Public runnable development setup: agent configuration, instructions, tools, prompts and commands, so the RoboMME team can re-run development |
 | Usage log | Simulator rollouts without agentic development (for example RL fine-tuning in `Interaction-only`) | Per-task simulator starts for each budget; agentic development records these in its development logs instead |
 | Development logs | Agentic development | Public complete prompts, visible responses, commands/tool calls and text outputs, plus every code/prompt revision, including failed and interrupted work, and every simulator start; see [Develop and keep the record](../agentic_development.md#step-5-develop-and-keep-the-record) |
 | Audit record | Agentic development | The development audit, filled in at the [bottom of this file](#agentic-development-audit-record) |
@@ -43,15 +44,20 @@ Raw action and state trajectories, images and rollout videos are optional; if yo
 leave them out, keep their file names or hashes in the records. Everything else in
 the table must be published, including failed and interrupted work.
 
-**Evaluation access.** If testing needs a closed API or gated model, email
-[robomme2026@gmail.com](mailto:robomme2026@gmail.com) with the PR link after
-opening it. Send a dedicated API key privately, with enough quota for one full
-**800-episode evaluation per submitted setting**. Never put keys in the PR.
+**Evaluation access.** If development or testing needs a closed API or gated
+model, email [robomme2026@gmail.com](mailto:robomme2026@gmail.com) with the PR link
+after opening it. Send dedicated API keys privately for the development and testing
+backbones, with enough quota, per submitted setting, for **development on all 16
+tasks** (agentic development only) plus **one full 800-episode evaluation**. Use
+your reported development and inference costs to size the quota. Never put keys in
+the PR.
 
 **Verification.** The RoboMME team re-runs the submitted final code on all 800
-tests and uses that run for the leaderboard. For agentic development, the audit
-must conclude **PASS** first and state whether it is a self-review; other methods
-mark it N/A.
+tests and uses that run for the leaderboard. For agentic development, the RoboMME
+team also re-runs development with the released development harness on selected
+or all tasks, within the same setting and rollout budget, and tests the programs
+it produces. The audit must conclude **PASS** first and state whether it is a
+self-review; other methods mark it N/A.
 
 ### Tracks and settings
 
@@ -95,15 +101,23 @@ applicable: no agentic development."
 - **Final evaluation solutions:** [Final solutions](SOLUTION_URL) / N/A (no agentic development).
 - **Development logs:** [Public archive](DEVELOPMENT_LOGS_URL) / N/A (no agentic development).
 - **Paper / website / blog:** [Paper](PAPER_URL) · [Website](WEBSITE_URL) · [Blog](BLOG_URL)
-- **Model / checkpoint:** [CHECKPOINT OR API MODEL AND VERSION, AT A FIXED REVISION]
+- **Model / checkpoint:** [CHECKPOINT AT A FIXED REVISION] / N/A (API models only)
+- **Development harness:** [Harness](DEV_HARNESS_URL) / N/A (no agentic development)
 - **Parameters:** [SIZE IN B, INCLUDING FROZEN PARAMETERS; SHARED WEIGHTS COUNTED ONCE] / N/A (API model)
 - **Evaluated by:** [TEAM]
+
+### Backbones (Agentic track)
+
+| Stage | Agent / framework | Backbone model and version |
+| --- | --- | --- |
+| Development | [e.g. Claude Code / N/A] | [e.g. `Claude Opus 5.5` / N/A] |
+| Inference (testing) | [e.g. Embodied Astra / N/A] | [e.g. `gpt-6-astra` / None] |
 
 ## Results
 
 ### Overall results
 
-| Setting | Max Rollouts per task | Success | Total development rollouts | Development API cost | Evaluation API cost |
+| Setting | Max Rollouts per task | Success | Total development rollouts | Development API cost | Inference API cost |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `Zero-shot` | 0 | ___/800 (___%) | 0 | [COST / N/A] | [COST / N/A] |
 | `Demo-only` | 0 | ___/800 (___%) | 0 | [COST / N/A] | [COST / N/A] |

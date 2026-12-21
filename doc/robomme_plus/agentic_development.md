@@ -24,7 +24,12 @@ After development, audit each run with the
    episodes, disclose it in the pull request; such results are outside this protocol.
 
 When you submit a pull request with your code, the RoboMME team re-runs the final
-code on the 800 test episodes.
+code on the 800 test episodes. It also re-runs your development with the released
+harness on selected or all tasks, in the same setting and budget, and tests the
+programs it produces. Release the harness in runnable form and provide API keys
+for your development and testing backbones with enough quota for development on
+all 16 tasks plus one 800-episode evaluation per setting (see
+[Step 8](#step-8-submit)).
 
 How you build the harness and store records is up to you. This guide uses
 `benchmark_io`, the tooling behind ASPIRE and RAX, as a working example; file
@@ -193,8 +198,10 @@ a pre-flight check.
 ## Step 8: submit
 
 Copy the [submission template](submission/model_example_plus.md), fill in the
-results, link your final code and development record, and paste the audit report
-at the bottom. Examples: [ASPIRE](<submission/aspire-plus (eval_by_RoboMME_team).md>)
+results, the development and testing backbones and both API costs (development and
+inference), link your final code, development harness and development record, and
+paste the audit report at the bottom. If either backbone is a closed API, email the
+API keys as the template's *Evaluation access* describes. Examples: [ASPIRE](<submission/aspire-plus (eval_by_RoboMME_team).md>)
 and [RAX](<submission/rax-plus (eval_by_RoboMME_team).md>).
 
 ## Simulator interface
