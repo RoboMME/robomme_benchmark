@@ -153,19 +153,10 @@ def project_world_to_pixel(
             return None
         return [px, py]
 
-    # Most pipelines use extrinsic_cv as world->camera.
-    projected = _project(extrinsic)
-    if projected is not None:
-        return projected
-
-    # Fallback: treat extrinsic_cv as camera->world and invert to world->camera.
-    extrinsic_4x4 = np.eye(4, dtype=np.float64)
-    extrinsic_4x4[:3, :4] = extrinsic
-    try:
-        world_to_camera = np.linalg.inv(extrinsic_4x4)[:3, :4]
-    except np.linalg.LinAlgError:
-        return None
-    return _project(world_to_camera)
+    # ManiSkill's extrinsic_cv is a world-to-camera OpenCV transform. A point
+    # outside the image or behind the camera is invalid, not evidence that the
+    # same transform should be interpreted in the opposite direction.
+    return _project(extrinsic)
 
 
 def select_target_with_position(

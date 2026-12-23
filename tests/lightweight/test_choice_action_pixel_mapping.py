@@ -89,6 +89,47 @@ def test_project_world_to_pixel_returns_none_on_invalid_projection():
     assert behind_camera is None
 
 
+def test_project_world_to_pixel_does_not_invert_valid_world_to_camera_extrinsic():
+    intrinsic, _, image_shape = _camera_params()
+    # The +1 x translation is a valid world-to-camera transform. The world
+    # point projects to x=250, outside the 120-pixel image. Inverting the same
+    # matrix would incorrectly move it to the image center at x=50.
+    extrinsic = [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+    ]
+    assert mapping_mod.project_world_to_pixel(
+        world_xyz=[1.0, 0.0, 1.0],
+        intrinsic_cv=intrinsic,
+        extrinsic_cv=extrinsic,
+        image_shape=image_shape,
+    ) is None
+
+
+def test_select_target_with_pixel_skips_world_point_outside_image():
+    intrinsic, _, image_shape = _camera_params()
+    extrinsic = [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+    ]
+    outside = _Actor("outside", [1.0, 0.0, 1.0])
+    visible = _Actor("visible", [-1.0, 0.0, 1.0])
+
+    result = mapping_mod.select_target_with_pixel(
+        available=[outside, visible],
+        pixel_like=[50, 40],
+        intrinsic_cv=intrinsic,
+        extrinsic_cv=extrinsic,
+        image_shape=image_shape,
+    )
+
+    assert result is not None
+    assert result["name"] == "visible"
+    assert result["projected_pixel"] == [50, 40]
+
+
 def test_select_target_with_pixel_picks_nearest_projected_candidate():
     intrinsic, extrinsic, image_shape = _camera_params()
     actor_a = _Actor("A", [0.0, 0.0, 1.0])   # pixel [50, 40]
