@@ -146,6 +146,7 @@ def run_episode(
     action_plan = collections.deque()
     obs, info = env.reset()
     inputs = _build_inputs(obs, info, use_camera_params)
+    task_goal = info["task_goal"][0]
     expected_shape = EXPECTED_ACTION_SHAPES[action_space]
     
     video_frames = []
@@ -167,6 +168,8 @@ def run_episode(
         assert action.shape == expected_shape, f"Expected {expected_shape}, got {action.shape}"
 
         obs, _, terminated, truncated, info = env.step(action)
+        if info.get("status") == "error":
+            break
         video_frames.append(np.hstack([obs["front_rgb_list"][-1], obs["wrist_rgb_list"][-1]]))
         _update_inputs(inputs, obs)
 
@@ -176,7 +179,7 @@ def run_episode(
     outcome = info.get("status", "unknown")
     env.close()
     del env
-    return outcome, video_frames, info["task_goal"][0]
+    return outcome, video_frames, task_goal
 
 
 def main() -> None:
