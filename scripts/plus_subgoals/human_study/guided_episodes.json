@@ -1,9 +1,10 @@
 {
- "generated": "2026-12-12T18:34:15",
+ "generated": "2026-12-24T22:48:34",
  "method": "follow every guided hint; click the middle of the hinted box",
  "episodes": {
   "BinFill": [
-   0
+   0,
+   2
   ],
   "ButtonUnmask": [
    0,
@@ -65,6 +66,7 @@
   ],
   "VideoRepick": [
    0,
+   1,
    2
   ],
   "VideoUnmask": [
@@ -85,28 +87,62 @@
    "reason": null,
    "verdict": null,
    "actions": "pick bin pick bin pick bin pick bin pick bin pick bin press",
-   "errors": []
+   "errors": [],
+   "seconds": 48
   },
   {
    "task": "BinFill",
    "episode": 1,
-   "status": "fail",
-   "reason": "Too many required cubes left the conveyor uncollected.",
-   "verdict": null,
-   "actions": "wait wait wait wait wait wait wait wait wait pick bin pick bin pick bin pick",
-   "errors": []
+   "status": "ongoing",
+   "reason": null,
+   "verdict": "stuck: pick makes no progress",
+   "actions": "wait wait wait wait wait wait wait wait wait pick bin pick bin pick bin pick bin pick! pick! pick!",
+   "errors": [
+    "pick: Could not reach the selected object",
+    "pick: Could not reach the selected object",
+    "pick: Could not reach the selected object"
+   ],
+   "seconds": 64
   },
   {
    "task": "BinFill",
    "episode": 2,
-   "status": "fail",
-   "reason": "Too many required cubes left the conveyor uncollected.",
-   "verdict": "stuck: hint repeats pick without progress ()",
-   "actions": "wait wait wait wait wait wait pick bin pick bin pick! pick! pick",
-   "errors": [
-    "pick: Could not reach the selected object",
-    "pick: Could not reach the selected object"
-   ]
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "wait wait wait wait wait wait pick bin wait pick bin pick bin pick bin press",
+   "errors": [],
+   "seconds": 64
+  },
+  {
+   "task": "PickXtimes",
+   "episode": 0,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick place pick place pick place pick place pick place pick place pick place pick place press",
+   "errors": [],
+   "seconds": 57
+  },
+  {
+   "task": "PickXtimes",
+   "episode": 1,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick place pick place pick place pick place pick place pick place press",
+   "errors": [],
+   "seconds": 47
+  },
+  {
+   "task": "PickXtimes",
+   "episode": 2,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick place pick place pick place pick place pick place pick place pick place pick place press",
+   "errors": [],
+   "seconds": 63
   },
   {
    "task": "ButtonUnmask",
@@ -115,7 +151,8 @@
    "reason": null,
    "verdict": null,
    "actions": "press lift drop lift drop lift",
-   "errors": []
+   "errors": [],
+   "seconds": 53
   },
   {
    "task": "ButtonUnmask",
@@ -124,7 +161,8 @@
    "reason": null,
    "verdict": null,
    "actions": "press wait wait lift drop lift drop lift drop lift drop lift",
-   "errors": []
+   "errors": [],
+   "seconds": 98
   },
   {
    "task": "ButtonUnmask",
@@ -133,7 +171,8 @@
    "reason": null,
    "verdict": null,
    "actions": "press lift drop lift drop lift",
-   "errors": []
+   "errors": [],
+   "seconds": 72
   },
   {
    "task": "ButtonUnmaskSwap",
@@ -142,7 +181,8 @@
    "reason": null,
    "verdict": null,
    "actions": "press press wait wait wait wait lift drop lift drop lift",
-   "errors": []
+   "errors": [],
+   "seconds": 117
   },
   {
    "task": "ButtonUnmaskSwap",
@@ -151,20 +191,142 @@
    "reason": null,
    "verdict": null,
    "actions": "press press wait wait wait wait lift drop lift drop lift",
-   "errors": []
+   "errors": [],
+   "seconds": 121
   },
   {
    "task": "ButtonUnmaskSwap",
    "episode": 2,
    "status": "ongoing",
    "reason": null,
-   "verdict": "stuck: hint repeats lift without progress (Tracking timed out before reaching the selected object)",
+   "verdict": "stuck: lift makes no progress",
    "actions": "press press lift! lift! lift!",
    "errors": [
     "lift: Tracking timed out before reaching the selected object",
     "lift: Tracking timed out before reaching the selected object",
     "lift: Tracking timed out before reaching the selected object"
-   ]
+   ],
+   "seconds": 259
+  },
+  {
+   "task": "PickHighlight",
+   "episode": 0,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "press pick drop pick drop pick drop pick drop pick drop press",
+   "errors": [],
+   "seconds": 130
+  },
+  {
+   "task": "PickHighlight",
+   "episode": 1,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "press pick drop pick drop pick drop pick drop pick drop pick drop press",
+   "errors": [],
+   "seconds": 165
+  },
+  {
+   "task": "PickHighlight",
+   "episode": 2,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "press pick drop pick drop pick drop pick drop pick drop pick drop press",
+   "errors": [],
+   "seconds": 178
+  },
+  {
+   "task": "SwingXtimes",
+   "episode": 0,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick swing swing swing swing swing swing swing swing swing swing swing swing drop press",
+   "errors": [],
+   "seconds": 89
+  },
+  {
+   "task": "SwingXtimes",
+   "episode": 1,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick swing swing swing swing swing swing swing swing drop press",
+   "errors": [],
+   "seconds": 85
+  },
+  {
+   "task": "SwingXtimes",
+   "episode": 2,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick swing swing swing swing swing swing swing swing swing swing drop press",
+   "errors": [],
+   "seconds": 112
+  },
+  {
+   "task": "VideoPlaceButton",
+   "episode": 0,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick place",
+   "errors": [],
+   "seconds": 97
+  },
+  {
+   "task": "VideoPlaceButton",
+   "episode": 1,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick place",
+   "errors": [],
+   "seconds": 90
+  },
+  {
+   "task": "VideoPlaceButton",
+   "episode": 2,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick place",
+   "errors": [],
+   "seconds": 128
+  },
+  {
+   "task": "VideoRepick",
+   "episode": 0,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick drop pick drop press",
+   "errors": [],
+   "seconds": 173
+  },
+  {
+   "task": "VideoRepick",
+   "episode": 1,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick drop pick drop press",
+   "errors": [],
+   "seconds": 172
+  },
+  {
+   "task": "VideoRepick",
+   "episode": 2,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick drop pick drop press",
+   "errors": [],
+   "seconds": 142
   },
   {
    "task": "InsertPeg",
@@ -270,60 +432,6 @@
    "errors": []
   },
   {
-   "task": "PickHighlight",
-   "episode": 0,
-   "status": "success",
-   "reason": null,
-   "verdict": null,
-   "actions": "press pick drop pick drop pick drop pick drop pick drop press",
-   "errors": []
-  },
-  {
-   "task": "PickHighlight",
-   "episode": 1,
-   "status": "success",
-   "reason": null,
-   "verdict": null,
-   "actions": "press pick drop pick drop pick drop pick drop pick drop pick drop press",
-   "errors": []
-  },
-  {
-   "task": "PickHighlight",
-   "episode": 2,
-   "status": "success",
-   "reason": null,
-   "verdict": null,
-   "actions": "press pick drop pick drop pick drop pick drop pick drop pick drop press",
-   "errors": []
-  },
-  {
-   "task": "PickXtimes",
-   "episode": 0,
-   "status": "success",
-   "reason": null,
-   "verdict": null,
-   "actions": "pick place pick place pick place pick place pick place pick place pick place pick place press",
-   "errors": []
-  },
-  {
-   "task": "PickXtimes",
-   "episode": 1,
-   "status": "success",
-   "reason": null,
-   "verdict": null,
-   "actions": "pick place pick place pick place pick place pick place pick place press",
-   "errors": []
-  },
-  {
-   "task": "PickXtimes",
-   "episode": 2,
-   "status": "success",
-   "reason": null,
-   "verdict": null,
-   "actions": "pick place pick place pick place pick place pick place pick place pick place pick place press",
-   "errors": []
-  },
-  {
    "task": "RouteStick",
    "episode": 0,
    "status": "success",
@@ -378,60 +486,6 @@
    "errors": []
   },
   {
-   "task": "SwingXtimes",
-   "episode": 0,
-   "status": "success",
-   "reason": null,
-   "verdict": null,
-   "actions": "pick swing swing swing swing swing swing swing swing swing swing swing swing drop press",
-   "errors": []
-  },
-  {
-   "task": "SwingXtimes",
-   "episode": 1,
-   "status": "success",
-   "reason": null,
-   "verdict": null,
-   "actions": "pick swing swing swing swing swing swing swing swing drop press",
-   "errors": []
-  },
-  {
-   "task": "SwingXtimes",
-   "episode": 2,
-   "status": "success",
-   "reason": null,
-   "verdict": null,
-   "actions": "pick swing swing swing swing swing swing swing swing swing swing drop press",
-   "errors": []
-  },
-  {
-   "task": "VideoPlaceButton",
-   "episode": 0,
-   "status": "success",
-   "reason": null,
-   "verdict": null,
-   "actions": "pick place",
-   "errors": []
-  },
-  {
-   "task": "VideoPlaceButton",
-   "episode": 1,
-   "status": "success",
-   "reason": null,
-   "verdict": null,
-   "actions": "pick place",
-   "errors": []
-  },
-  {
-   "task": "VideoPlaceButton",
-   "episode": 2,
-   "status": "success",
-   "reason": null,
-   "verdict": null,
-   "actions": "pick place",
-   "errors": []
-  },
-  {
    "task": "VideoPlaceOrder",
    "episode": 0,
    "status": "success",
@@ -458,37 +512,6 @@
    "reason": null,
    "verdict": null,
    "actions": "pick place",
-   "errors": []
-  },
-  {
-   "task": "VideoRepick",
-   "episode": 0,
-   "status": "success",
-   "reason": null,
-   "verdict": null,
-   "actions": "pick drop pick drop press",
-   "errors": []
-  },
-  {
-   "task": "VideoRepick",
-   "episode": 1,
-   "status": "ongoing",
-   "reason": null,
-   "verdict": "stuck: hint repeats press without progress (The planner could not execute that command.)",
-   "actions": "pick drop pick drop press! press! press!",
-   "errors": [
-    "press: The planner could not execute that command.",
-    "press: The planner could not execute that command.",
-    "press: The planner could not execute that command."
-   ]
-  },
-  {
-   "task": "VideoRepick",
-   "episode": 2,
-   "status": "success",
-   "reason": null,
-   "verdict": null,
-   "actions": "pick drop pick drop press",
    "errors": []
   },
   {

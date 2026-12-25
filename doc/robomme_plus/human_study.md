@@ -227,7 +227,13 @@ How the study's commands move the robot (`robomme_plus/control/choices.py`, `stu
 reaching a PatternLock dot or a RouteStick target holds still until the task accepts the arrival (up
 to 1.5 s, for its dwell and slow-activation rules). The real RouteStick start uses the task's own
 `start_drawing`. Placing on PickXtimes' moving ring and picking BinFill's conveyor cubes intercept the
-object where it will be, as the oracle does. Approaches retry with RRT-Connect when the straight
+object where it will be, as the oracle does. On BinFill's conveyor (medium and
+hard) the study's planner also uses the
+demonstrations' speed limits (`conveyor_pace`), grasps whichever side of the cube needs the least wrist
+turn, releases above the bin without backing away, and refuses a cube that will have left the belt.
+With perfect play from visible cubes, 49 of the 50 BinFill test episodes were won (episode 47 was not);
+before these changes medium and hard ones were lost.
+Buttons are approached by a curved path when no straight one exists. Approaches retry with RRT-Connect when the straight
 (screw) path fails, and finish once the gripper reaches a moving goal. MoveCube's demonstrated method
 uses execution parameters calibrated on a clone of the scene (`find_reference`), cached per episode.
 

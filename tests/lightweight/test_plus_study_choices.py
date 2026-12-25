@@ -186,3 +186,30 @@ def test_covered_target_is_clicked_where_it_projects_but_only_as_a_fallback():
     assert lock.actor is visible                         # a visible object always wins
     with pytest.raises(ValueError):
         match_clicks({'front': [28, 28]}, raw, id_map, [(visible, visible), (covered, covered)], hidden)
+
+
+def test_conveyor_pace_matches_the_demonstrations_and_only_applies_to_a_conveyor():
+    from robomme_plus.control.study_motion import conveyor_pace
+
+    def limits(config):
+        planner = SimpleNamespace(planner=SimpleNamespace(joint_vel_limits=np.full(7, .9), joint_acc_limits=np.full(7, .9)))
+        conveyor_pace(SimpleNamespace(_counting=config and SimpleNamespace(config=config)), planner)
+        assert np.array_equal(planner.planner.joint_vel_limits, planner.planner.joint_acc_limits)
+        return set(planner.planner.joint_vel_limits.tolist())
+    assert limits(dict(belt_speed_m_s=.05, arrival_mode='target_train')) == {2.}
+    assert limits(dict(belt_speed_m_s=.05)) == {1.2}
+    assert limits(dict(speed=1)) == limits(None) == {.9}  # not a conveyor scene: unchanged
+
+
+def test_a_cube_leaving_the_belt_is_refused_before_planning(monkeypatch):
+    from robomme_plus.control import study_motion
+
+    pose = SimpleNamespace(sp=SimpleNamespace(q=[np.cos(.3), 0, 0, np.sin(.3)]))
+    belt = study_motion.Belt(object(), SimpleNamespace(pose=pose), .0025, end=.5)
+    monkeypatch.setattr(study_motion, 'step_number', lambda native: 0)
+    monkeypatch.setattr(study_motion, 'position', lambda actor, initial=False: np.array([0., .49, .035]))
+    monkeypatch.setattr(study_motion, 'plan', lambda *args: pytest.fail('planned a path to a cube that is gone'))
+    with pytest.raises(RuntimeError, match='Could not reach the selected object'):
+        study_motion.intercept(None, None, belt, .15, [0, 1, 0, 0])
+    turns = [2*np.arctan2(q[2], q[1]) for q in belt.orientations()]
+    assert np.isclose(turns[0], .6) and np.allclose(np.diff(np.sort(turns)), np.pi/2)  # least wrist turn first

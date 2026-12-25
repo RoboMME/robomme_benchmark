@@ -303,7 +303,7 @@ def execute_choice(env, planner, choice, actor, *, steps=DEFAULT_WAIT_STEPS):
     if choice == 'drop':
         return planning.solve_putdown_whenhold(env, planner, release_z=.01)
     if choice == 'press':
-        return planning.solve_button(env, planner, obj=actor)
+        return study_motion.press_button(env, planner, actor)
     raise ValueError('Unknown primitive')
 
 

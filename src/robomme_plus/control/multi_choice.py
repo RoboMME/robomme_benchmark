@@ -4,6 +4,7 @@ from gymnasium.spaces import Space
 from gymnasium import Wrapper
 
 from robomme_plus.common.sim import position, step_number
+from robomme_plus.control import study_motion
 from robomme_plus.control.choices import DEFAULT_WAIT_STEPS, MENUS, NO_POINT, candidates_for, execute_choice, match_clicks, parse_choice
 from robomme_plus.control.waypoint import MultiStepDemonstrationWrapper
 from robomme_plus.evaluation.batches import _collect_dense_steps, flatten_info, to_step_batch
@@ -44,6 +45,8 @@ class SubgoalChoiceWrapper(MultiStepDemonstrationWrapper):
                 self._planner_trial = trial
             return self._planner
         planner = super()._get_planner()
+        if previous is not planner and self.task == 'BinFill':
+            study_motion.conveyor_pace(self.unwrapped, planner)
         if previous is not planner and self.task in ('PatternLock', 'RouteStick'):
             import sapien
             from transforms3d.quaternions import mat2quat
