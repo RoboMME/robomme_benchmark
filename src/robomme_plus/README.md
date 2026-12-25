@@ -81,6 +81,8 @@ Per-frame planner/online language subgoals (simple, front-camera and front+wrist
 dataset's `subgoals/` folder and can be produced live with `include_dual_subgoals=True`; see
 [subgoals](../../doc/robomme_plus/subgoals.md).
 
+The [human study website](../../doc/robomme_plus/human_study.md) lets people play the tasks with the same subgoals.
+
 ## Evaluation protocol
 
 Choose a setting before development. These rules apply to every method; only

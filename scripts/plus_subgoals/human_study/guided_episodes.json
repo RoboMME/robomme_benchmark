@@ -1,0 +1,549 @@
+{
+ "generated": "2026-12-12T18:34:15",
+ "method": "follow every guided hint; click the middle of the hinted box",
+ "episodes": {
+  "BinFill": [
+   0
+  ],
+  "ButtonUnmask": [
+   0,
+   1,
+   2
+  ],
+  "ButtonUnmaskSwap": [
+   0,
+   1
+  ],
+  "InsertPeg": [
+   1,
+   2
+  ],
+  "MoveCube": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "PatternLock": [
+   0,
+   1,
+   2
+  ],
+  "PickHighlight": [
+   0,
+   1,
+   2
+  ],
+  "PickXtimes": [
+   0,
+   1,
+   2
+  ],
+  "RouteStick": [
+   0,
+   1
+  ],
+  "StopCube": [
+   0,
+   1,
+   2
+  ],
+  "SwingXtimes": [
+   0,
+   1,
+   2
+  ],
+  "VideoPlaceButton": [
+   0,
+   1,
+   2
+  ],
+  "VideoPlaceOrder": [
+   0,
+   1,
+   2
+  ],
+  "VideoRepick": [
+   0,
+   2
+  ],
+  "VideoUnmask": [
+   0,
+   1
+  ],
+  "VideoUnmaskSwap": [
+   0,
+   1,
+   2
+  ]
+ },
+ "results": [
+  {
+   "task": "BinFill",
+   "episode": 0,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick bin pick bin pick bin pick bin pick bin pick bin press",
+   "errors": []
+  },
+  {
+   "task": "BinFill",
+   "episode": 1,
+   "status": "fail",
+   "reason": "Too many required cubes left the conveyor uncollected.",
+   "verdict": null,
+   "actions": "wait wait wait wait wait wait wait wait wait pick bin pick bin pick bin pick",
+   "errors": []
+  },
+  {
+   "task": "BinFill",
+   "episode": 2,
+   "status": "fail",
+   "reason": "Too many required cubes left the conveyor uncollected.",
+   "verdict": "stuck: hint repeats pick without progress ()",
+   "actions": "wait wait wait wait wait wait pick bin pick bin pick! pick! pick",
+   "errors": [
+    "pick: Could not reach the selected object",
+    "pick: Could not reach the selected object"
+   ]
+  },
+  {
+   "task": "ButtonUnmask",
+   "episode": 0,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "press lift drop lift drop lift",
+   "errors": []
+  },
+  {
+   "task": "ButtonUnmask",
+   "episode": 1,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "press wait wait lift drop lift drop lift drop lift drop lift",
+   "errors": []
+  },
+  {
+   "task": "ButtonUnmask",
+   "episode": 2,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "press lift drop lift drop lift",
+   "errors": []
+  },
+  {
+   "task": "ButtonUnmaskSwap",
+   "episode": 0,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "press press wait wait wait wait lift drop lift drop lift",
+   "errors": []
+  },
+  {
+   "task": "ButtonUnmaskSwap",
+   "episode": 1,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "press press wait wait wait wait lift drop lift drop lift",
+   "errors": []
+  },
+  {
+   "task": "ButtonUnmaskSwap",
+   "episode": 2,
+   "status": "ongoing",
+   "reason": null,
+   "verdict": "stuck: hint repeats lift without progress (Tracking timed out before reaching the selected object)",
+   "actions": "press press lift! lift! lift!",
+   "errors": [
+    "lift: Tracking timed out before reaching the selected object",
+    "lift: Tracking timed out before reaching the selected object",
+    "lift: Tracking timed out before reaching the selected object"
+   ]
+  },
+  {
+   "task": "InsertPeg",
+   "episode": 0,
+   "status": "ongoing",
+   "reason": null,
+   "verdict": "stuck: hint repeats insert_left without progress (The planner could not execute that command.)",
+   "actions": "grasp_end insert_left! insert_left! insert_left!",
+   "errors": [
+    "insert_left: The planner could not execute that command.",
+    "insert_left: The planner could not execute that command.",
+    "insert_left: The planner could not execute that command."
+   ]
+  },
+  {
+   "task": "InsertPeg",
+   "episode": 1,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "grasp_end insert_right",
+   "errors": []
+  },
+  {
+   "task": "InsertPeg",
+   "episode": 2,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "grasp_end insert_left",
+   "errors": []
+  },
+  {
+   "task": "MoveCube",
+   "episode": 0,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "hook",
+   "errors": []
+  },
+  {
+   "task": "MoveCube",
+   "episode": 1,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "poke",
+   "errors": []
+  },
+  {
+   "task": "MoveCube",
+   "episode": 2,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "scoop",
+   "errors": []
+  },
+  {
+   "task": "MoveCube",
+   "episode": 3,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "ball",
+   "errors": []
+  },
+  {
+   "task": "MoveCube",
+   "episode": 4,
+   "status": "fail",
+   "reason": "The shot settled without reaching the target.",
+   "verdict": null,
+   "actions": "cue cue",
+   "errors": []
+  },
+  {
+   "task": "PatternLock",
+   "episode": 0,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "node node node node",
+   "errors": []
+  },
+  {
+   "task": "PatternLock",
+   "episode": 1,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "node node node node node node node",
+   "errors": []
+  },
+  {
+   "task": "PatternLock",
+   "episode": 2,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "node node node node node node node node node node node",
+   "errors": []
+  },
+  {
+   "task": "PickHighlight",
+   "episode": 0,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "press pick drop pick drop pick drop pick drop pick drop press",
+   "errors": []
+  },
+  {
+   "task": "PickHighlight",
+   "episode": 1,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "press pick drop pick drop pick drop pick drop pick drop pick drop press",
+   "errors": []
+  },
+  {
+   "task": "PickHighlight",
+   "episode": 2,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "press pick drop pick drop pick drop pick drop pick drop pick drop press",
+   "errors": []
+  },
+  {
+   "task": "PickXtimes",
+   "episode": 0,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick place pick place pick place pick place pick place pick place pick place pick place press",
+   "errors": []
+  },
+  {
+   "task": "PickXtimes",
+   "episode": 1,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick place pick place pick place pick place pick place pick place press",
+   "errors": []
+  },
+  {
+   "task": "PickXtimes",
+   "episode": 2,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick place pick place pick place pick place pick place pick place pick place pick place press",
+   "errors": []
+  },
+  {
+   "task": "RouteStick",
+   "episode": 0,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "start counterclockwise clockwise counterclockwise counterclockwise counterclockwise counterclockwise clockwise clockwise clockwise clockwise",
+   "errors": []
+  },
+  {
+   "task": "RouteStick",
+   "episode": 1,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "start clockwise clockwise clockwise clockwise clockwise",
+   "errors": []
+  },
+  {
+   "task": "RouteStick",
+   "episode": 2,
+   "status": "fail",
+   "reason": "The drawn path is not continuous.",
+   "verdict": null,
+   "actions": "start counterclockwise counterclockwise counterclockwise clockwise",
+   "errors": []
+  },
+  {
+   "task": "StopCube",
+   "episode": 0,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "prepare wait wait wait stop",
+   "errors": []
+  },
+  {
+   "task": "StopCube",
+   "episode": 1,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "prepare wait stop",
+   "errors": []
+  },
+  {
+   "task": "StopCube",
+   "episode": 2,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "prepare wait wait wait stop",
+   "errors": []
+  },
+  {
+   "task": "SwingXtimes",
+   "episode": 0,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick swing swing swing swing swing swing swing swing swing swing swing swing drop press",
+   "errors": []
+  },
+  {
+   "task": "SwingXtimes",
+   "episode": 1,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick swing swing swing swing swing swing swing swing drop press",
+   "errors": []
+  },
+  {
+   "task": "SwingXtimes",
+   "episode": 2,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick swing swing swing swing swing swing swing swing swing swing drop press",
+   "errors": []
+  },
+  {
+   "task": "VideoPlaceButton",
+   "episode": 0,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick place",
+   "errors": []
+  },
+  {
+   "task": "VideoPlaceButton",
+   "episode": 1,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick place",
+   "errors": []
+  },
+  {
+   "task": "VideoPlaceButton",
+   "episode": 2,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick place",
+   "errors": []
+  },
+  {
+   "task": "VideoPlaceOrder",
+   "episode": 0,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick place",
+   "errors": []
+  },
+  {
+   "task": "VideoPlaceOrder",
+   "episode": 1,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick place! place",
+   "errors": [
+    "place: The planner could not execute that command."
+   ]
+  },
+  {
+   "task": "VideoPlaceOrder",
+   "episode": 2,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick place",
+   "errors": []
+  },
+  {
+   "task": "VideoRepick",
+   "episode": 0,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick drop pick drop press",
+   "errors": []
+  },
+  {
+   "task": "VideoRepick",
+   "episode": 1,
+   "status": "ongoing",
+   "reason": null,
+   "verdict": "stuck: hint repeats press without progress (The planner could not execute that command.)",
+   "actions": "pick drop pick drop press! press! press!",
+   "errors": [
+    "press: The planner could not execute that command.",
+    "press: The planner could not execute that command.",
+    "press: The planner could not execute that command."
+   ]
+  },
+  {
+   "task": "VideoRepick",
+   "episode": 2,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "pick drop pick drop press",
+   "errors": []
+  },
+  {
+   "task": "VideoUnmask",
+   "episode": 0,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "lift drop lift drop lift",
+   "errors": []
+  },
+  {
+   "task": "VideoUnmask",
+   "episode": 1,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "lift drop lift drop lift drop lift drop lift",
+   "errors": []
+  },
+  {
+   "task": "VideoUnmask",
+   "episode": 2,
+   "status": "ongoing",
+   "reason": null,
+   "verdict": "hint click rejected: Select closer to one object: the front click is ambiguous",
+   "actions": "lift drop lift drop lift drop",
+   "errors": []
+  },
+  {
+   "task": "VideoUnmaskSwap",
+   "episode": 0,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "lift drop lift drop lift drop lift drop lift",
+   "errors": []
+  },
+  {
+   "task": "VideoUnmaskSwap",
+   "episode": 1,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "lift drop lift drop lift",
+   "errors": []
+  },
+  {
+   "task": "VideoUnmaskSwap",
+   "episode": 2,
+   "status": "success",
+   "reason": null,
+   "verdict": null,
+   "actions": "lift drop lift drop lift",
+   "errors": []
+  }
+ ]
+}

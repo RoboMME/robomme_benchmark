@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Robot Memory Study</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- ============ No such link ============ -->
+    <main id="view-nolink" class="login-page" hidden>
+      <section class="login-card">
+        <div class="brand-mark big" aria-hidden="true"></div>
+        <h1>Robot Memory Study</h1>
+        <p class="lead" id="nolink-text"></p>
+      </section>
+    </main>
+
+    <!-- ============ Statistics sign-in (/admin only) ============ -->
+    <main id="view-login" class="login-page" hidden>
+      <section class="login-card">
+        <div class="brand-mark big" aria-hidden="true"></div>
+        <h1>Study overview</h1>
+        <form id="login-form" novalidate>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required />
+          <p id="login-error" class="form-error" role="alert"></p>
+          <button class="primary wide" id="login-button">Open</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- ============ Shell ============ -->
+    <div id="shell" hidden>
+      <header class="topbar">
+        <button class="brand" id="go-home" type="button" title="Study overview">
+          <span class="brand-mark" aria-hidden="true"></span><span>Robot Memory Study</span>
+        </button>
+        <div class="study-progress" aria-label="Your progress">
+          <div class="meter" aria-hidden="true"><span id="meter-fill"></span></div>
+          <span id="progress-text"></span>
+        </div>
+        <nav class="account">
+          <span class="user-chip" id="user-name"></span>
+          <button type="button" class="ghost small" id="sign-out" hidden>Sign out</button>
+        </nav>
+      </header>
+
+      <!-- Overview -->
+      <main id="view-home" class="page narrow" hidden>
+        <section class="hero card">
+          <div class="hero-text">
+            <h1 id="home-title"></h1>
+            <p class="lead" id="home-lead"></p>
+            <div class="button-row">
+              <button class="primary" id="home-continue"></button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg class="robot" viewBox="0 0 320 210" role="presentation">
+              <circle class="glow" cx="160" cy="112" r="92"/>
+              <circle class="spark s1" cx="52" cy="54" r="4"/><circle class="spark s2" cx="276" cy="44" r="3"/>
+              <circle class="spark s3" cx="292" cy="128" r="5"/><circle class="spark s4" cx="30" cy="132" r="3"/>
+              <rect class="table" x="18" y="176" width="284" height="12" rx="6"/>
+              <rect class="table-edge" x="18" y="186" width="284" height="6" rx="3"/>
+              <ellipse class="target" cx="232" cy="177" rx="18" ry="4"/>
+              <ellipse class="target-pulse" cx="232" cy="177" rx="18" ry="4">
+                <animate attributeName="opacity" dur="8s" repeatCount="indefinite" keyTimes="0;0.68;0.69;0.86;1" values="0;0;1;0;0"/>
+                <animate attributeName="rx" dur="8s" repeatCount="indefinite" keyTimes="0;0.68;0.86;1" values="18;18;34;18"/>
+                <animate attributeName="ry" dur="8s" repeatCount="indefinite" keyTimes="0;0.68;0.86;1" values="4;4;9;4"/>
+              </ellipse>
+              <rect class="cube" x="80" y="160" width="16" height="16" rx="3">
+                <animate attributeName="opacity" dur="8s" repeatCount="indefinite" keyTimes="0;0.28;0.2801;0.94;1" values="1;1;0;0;1"/>
+              </rect>
+              <rect class="cube" x="224" y="160" width="16" height="16" rx="3" opacity="0">
+                <animate attributeName="opacity" dur="8s" repeatCount="indefinite" keyTimes="0;0.68;0.6801;0.94;1" values="0;0;1;1;0"/>
+              </rect>
+              <path class="base" d="M134 177 Q160 146 186 177 Z"/>
+              <circle class="led" cx="160" cy="166" r="2.6">
+                <animate attributeName="opacity" dur="2.4s" repeatCount="indefinite" values="1;0.25;1"/>
+              </circle>
+              <g transform="translate(160 172)">
+                <g>
+                  <animateTransform attributeName="transform" type="rotate" dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.14;0.22;0.28;0.34;0.54;0.62;0.68;0.74;0.88;1" keySplines="0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1" values="0;-7.3;-14.9;-14.9;-7.3;7.3;14.9;14.9;7.2;0;0"/>
+                  <rect class="link" x="-7" y="-64" width="14" height="64" rx="7"/>
+                  <g transform="translate(0 -64)">
+                    <g>
+                      <animateTransform attributeName="transform" type="rotate" dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.14;0.22;0.28;0.34;0.54;0.62;0.68;0.74;0.88;1" keySplines="0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1" values="0;-85.9;-104.9;-104.9;-78.6;78.6;104.9;104.9;82.4;0;0"/>
+                      <rect class="link" x="-6" y="-64" width="12" height="64" rx="6"/>
+                      <circle class="joint" r="8"/>
+                      <g transform="translate(0 -64)">
+                        <g>
+                          <animateTransform attributeName="transform" type="rotate" dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.14;0.22;0.28;0.34;0.54;0.62;0.68;0.74;0.88;1" keySplines="0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1;0.45 0 0.25 1" values="0;93.2;119.8;119.8;85.9;-85.9;-119.8;-119.8;-89.6;0;0"/>
+                          <rect class="cube" x="-8" y="18" width="16" height="16" rx="3" opacity="0">
+                            <animate attributeName="opacity" dur="8s" repeatCount="indefinite" keyTimes="0;0.28;0.2801;0.68;0.6801;1" values="0;0;1;1;0;0"/>
+                          </rect>
+                          <rect class="palm" x="-14" y="2" width="28" height="6" rx="3"/>
+                          <rect class="finger" x="-16" y="6" width="4" height="24" rx="2"><animateTransform attributeName="transform" type="translate" dur="8s" repeatCount="indefinite" keyTimes="0;0.14;0.22;0.28;0.34;0.54;0.62;0.68;0.74;0.88;1" values="0 0;0 0;0 0;4 0;4 0;4 0;4 0;0 0;0 0;0 0;0 0"/></rect>
+                          <rect class="finger" x="12" y="6" width="4" height="24" rx="2"><animateTransform attributeName="transform" type="translate" dur="8s" repeatCount="indefinite" keyTimes="0;0.14;0.22;0.28;0.34;0.54;0.62;0.68;0.74;0.88;1" values="0 0;0 0;0 0;-4 0;-4 0;-4 0;-4 0;0 0;0 0;0 0;0 0"/></rect>
+                          <circle class="joint small" r="6"/>
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                  <circle class="joint" r="9"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </section>
+        <ol class="how-steps">
+          <li><b class="step-num">1</b><strong>Read the task</strong></li>
+          <li><b class="step-num">2</b><strong>Practice</strong></li>
+          <li><b class="step-num">3</b><strong>Testing</strong></li>
+        </ol>
+        <section class="card">
+          <h2 id="tasks-title">Your tasks</h2>
+          <div class="suites" id="task-map"></div>
+        </section>
+      </main>
+
+      <!-- Tour -->
+      <main id="view-tour" class="page narrow" hidden>
+        <section class="card tour">
+          <div class="tour-progress" id="tour-dots" aria-hidden="true"></div>
+          <div class="tour-body">
+            <div class="mock" id="tour-mock" aria-hidden="true">
+              <div class="m-goal"><b></b><i></i></div>
+              <div class="m-look"><b>Look back</b><i></i><i></i></div>
+              <div class="m-now"><b>Right now</b><span><i></i><i></i></span></div>
+              <div class="m-move"><b>Your action</b><i></i><i></i><i class="m-run"></i></div>
+            </div>
+            <div class="tour-text">
+              <h1 id="tour-title" tabindex="-1"></h1>
+              <div id="tour-copy"></div>
+            </div>
+          </div>
+          <div class="button-row spread">
+            <button class="ghost" id="tour-back">Back</button>
+            <button class="primary" id="tour-next">Next</button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Task card before each round -->
+      <main id="view-card" class="page narrow" hidden>
+        <section class="card task-card">
+          <p class="eyebrow" id="card-eyebrow"></p>
+          <h1 id="card-title" tabindex="-1"></h1>
+          <p class="lead" id="card-summary"></p>
+          <ol class="stage-steps big" id="card-steps" aria-label="Where you are in this task"></ol>
+          <div class="button-row">
+            <button class="ghost" id="card-back" hidden>Back</button>
+            <button class="primary" id="card-start"></button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Play -->
+      <main id="view-play" class="page play" hidden>
+        <section class="goal-bar">
+          <div class="goal-meta">
+            <span class="task-label" id="task-label"></span>
+            <ol class="stage-steps" id="play-steps" aria-label="Where you are in this task"></ol>
+            <label class="hint-switch" id="hint-switch" hidden>
+              <input type="checkbox" id="hints-toggle" role="switch" checked />
+              <span class="track" aria-hidden="true"><span class="knob"></span></span>
+              <span class="switch-label">Hints <b id="hints-state">on</b></span>
+            </label>
+          </div>
+          <p class="goal-label">Task goal</p>
+          <p class="goal-text" id="goal-text" tabindex="-1"></p>
+        </section>
+
+        <div class="play-grid">
+          <section class="panel look" aria-labelledby="look-title">
+            <div class="panel-head">
+              <h2 id="look-title"><span class="dot past"></span>Look back</h2>
+              <div class="speed" id="tl-speed" aria-label="Playback speed"></div>
+            </div>
+            <div class="video-frame" id="tl-frame">
+              <video id="tl-video" playsinline muted preload="auto"></video>
+              <svg class="tl-clicks" id="tl-clicks" viewBox="0 0 512 256" aria-hidden="true"></svg>
+              <span class="demo-badge" id="tl-badge" hidden>Video demo</span>
+              <p class="video-empty" id="tl-empty">Your actions will appear here as a video you can replay.</p>
+            </div>
+            <div class="player-controls">
+              <button type="button" class="play-button" id="tl-play" aria-label="Play">▶</button>
+              <div class="scrubber" id="tl-bar" role="slider" tabindex="0" aria-label="Look-back timeline"
+                   aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+                <div class="segments" id="tl-segments"></div>
+                <span class="playhead" id="tl-head"></span>
+              </div>
+            </div>
+            <ol class="steps-list" id="tl-list" aria-label="What happened so far"></ol>
+          </section>
+
+          <section class="panel now" aria-labelledby="now-title">
+            <div class="now-head">
+              <h2 id="now-title"><span class="dot live"></span>Right now</h2>
+              <div class="time-left" id="time-left" hidden>
+                <span id="time-text">Time left</span>
+                <div class="meter mini" aria-hidden="true"><span id="time-fill"></span></div>
+              </div>
+            </div>
+            <div class="cameras" id="cameras"></div>
+            <div class="robot-busy" id="robot-busy" hidden><span class="spinner"></span><span id="busy-text">The robot is moving…</span></div>
+          </section>
+
+          <section class="panel move" aria-labelledby="move-title">
+            <div id="move-controls">
+              <h2 id="move-title">Your action</h2>
+              <p class="hint" id="first-hint" hidden></p>
+              <div class="step-head"><span class="num">1</span>Choose an action</div>
+              <div class="action-grid" id="actions" role="radiogroup" aria-label="Actions"></div>
+              <div class="wait-options" id="wait-options" hidden role="radiogroup" aria-label="How long to wait"></div>
+              <div class="step-head" id="target-head"><span class="num">2</span>Click the target</div>
+              <p class="target-status" id="target-status" aria-live="polite"></p>
+              <button class="primary wide run" id="run" disabled>Run</button>
+              <p class="feedback" id="feedback" role="status" aria-live="polite" hidden></p>
+              <button type="button" class="link quiet" id="leave"></button>
+            </div>
+            <div id="result" class="result" hidden>
+              <div class="result-icon" id="result-icon" aria-hidden="true"></div>
+              <h2 id="result-title" tabindex="-1"></h2>
+              <p class="result-reason" id="result-reason" hidden></p>
+              <p id="result-copy"></p>
+              <div class="button-col">
+                <button class="primary wide" id="result-next"></button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Loading a round -->
+      <main id="view-loading" class="page narrow" hidden>
+        <section class="card loading">
+          <span class="spinner big"></span>
+          <h1 id="loading-title">Setting up the robot…</h1>
+        </section>
+      </main>
+
+      <!-- All done -->
+      <main id="view-done" class="page narrow" hidden>
+        <section class="card done">
+          <div class="result-icon success big" aria-hidden="true"></div>
+          <h1>All done. Thank you!</h1>
+          <p class="lead">You can close this page.</p>
+        </section>
+      </main>
+
+      <!-- Researcher dashboard (admin account) -->
+      <main id="view-admin" class="page admin" hidden>
+        <section class="admin-head">
+          <div>
+            <h1>Study overview</h1>
+            <p class="muted" id="admin-updated"></p>
+          </div>
+          <button type="button" class="ghost small" id="admin-refresh">Refresh now</button>
+        </section>
+        <section class="kpis" id="admin-kpis" aria-label="Headline numbers"></section>
+        <section class="card">
+          <h2>Participants</h2>
+          <div class="table-wrap"><table class="data people">
+            <thead><tr><th>Name</th><th>Testing</th><th>Success</th><th>Now</th><th>Tutorial</th><th>Restarts</th><th>Last activity</th></tr></thead>
+            <tbody id="admin-people"></tbody>
+          </table></div>
+        </section>
+        <section class="card">
+          <h2>Success by task</h2>
+          <ol class="meter-list" id="admin-tasks"></ol>
+        </section>
+        <section class="card">
+          <h2>Recent rounds</h2>
+          <div class="table-wrap"><table class="data">
+            <thead><tr><th>When</th><th>Name</th><th>Task</th><th>Round</th><th>Result</th><th>Moves</th></tr></thead>
+            <tbody id="admin-recent"></tbody>
+          </table></div>
+        </section>
+      </main>
+    </div>
+
+    <p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
+    <div id="coach" class="coach" role="status" aria-live="polite" hidden>
+      <span id="coach-text"></span>
+    </div>
+
+
+    <dialog id="leave-dialog" aria-labelledby="leave-title">
+      <h2 id="leave-title"></h2>
+      <p id="leave-copy"></p>
+      <form method="dialog" class="button-row">
+        <button value="stay" class="primary" autofocus>Keep going</button>
+        <button value="leave" class="ghost danger" id="leave-confirm"></button>
+      </form>
+    </dialog>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

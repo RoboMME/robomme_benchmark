@@ -34,7 +34,7 @@ def _tensor_to_numpy(value: Any, dtype: np.dtype) -> np.ndarray:
 
 
 from robomme_plus.evaluation.clock import ExecutionClock
-from robomme_plus.evaluation.grounding import fill_grounding, front_segmentation, frame_subgoals, planner_motion, subgoal_objects
+from robomme_plus.evaluation.grounding import CAMERAS, camera_segmentation, fill_grounding, front_segmentation, frame_subgoals, planner_motion, subgoal_objects
 
 
 class DemonstrationWrapper(gym.Wrapper):
@@ -256,6 +256,13 @@ class DemonstrationWrapper(gym.Wrapper):
 
     def _augment_obs_and_info(self, obs, info, action):
         """Extract current step data directly from obs and merge into obs and info to return, bypassing list buffer intermediate."""
+        if getattr(self.unwrapped, '_enable_study_choices', False):
+            self.study_camera_frame = {'sensor_data': {
+                sensor: {'segmentation': mask.copy()} for sensor in CAMERAS.values()
+                if (mask := camera_segmentation(obs, sensor)) is not None},
+                'sensor_param': {sensor: {key: np.asarray(_tensor_to_numpy(obs['sensor_param'][sensor][key], np.float64)).reshape(shape)
+                                          for key, shape in (('intrinsic_cv', (3, 3)), ('extrinsic_cv', (3, 4)))}
+                                 for sensor in CAMERAS.values() if sensor in obs.get('sensor_param', {})}}
         language_goal = task_goal.get_language_goal(
             self.env, getattr(self.unwrapped, "task_name", self.unwrapped.spec.id)
         )

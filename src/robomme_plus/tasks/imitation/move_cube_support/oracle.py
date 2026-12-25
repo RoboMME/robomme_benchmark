@@ -1568,8 +1568,11 @@ def planner_for(env, speed=0.6):
     return _BorrowedPlanner(env.unwrapped._reference_planner)
 
 
-def solve(env, planner, parameters=None):
+def solve(env, planner, parameters=None, *, method=None):
     base = env.unwrapped
+    if method is not None and method not in base.available_methods:
+        raise ValueError('The selected method is not present in this scene')
+    method = base._required_method if method is None else method
     base._reference_planner = planner
     parameters = dict(parameters or {})
     stride = parameters.pop("plan_stride", 1)
@@ -1582,9 +1585,9 @@ def solve(env, planner, parameters=None):
     base._reference_scoop_stage = "pickup"
     base._reference_plan_stats = dict(planned_samples=0, executed_samples=0, dense_samples=0)
     try:
-        if base._required_method in ("hook", "poke", "scoop"):
-            return solve_handheld(env, base._required_method, **parameters)
-        if base._required_method == "ball":
+        if method in ("hook", "poke", "scoop"):
+            return solve_handheld(env, method, **parameters)
+        if method == "ball":
             return solve_ball(env, parameters, closing=(1, 0, 0))
         path = prepare_flush_cue(
             env,

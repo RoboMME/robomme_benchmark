@@ -338,10 +338,10 @@ def setup_insert(cls):
             scoring="one seeded peg and end, axis alignment, aperture clearance, insertion depth, correct side",
         )
 
-        def ends(i):
+        def ends(i, end_flag=obj_flag):
             return (
                 (env.peg_tails[i], env.peg_heads[i])
-                if obj_flag == -1
+                if end_flag == -1
                 else (env.peg_heads[i], env.peg_tails[i])
             )
 
@@ -437,8 +437,8 @@ def setup_insert(cls):
                 )
             return margin
 
-        def pick(e, planner, i, phase):
-            tip, grasp = ends(i)
+        def pick(e, planner, i, phase, end_flag=obj_flag):
+            tip, grasp = ends(i, end_flag)
             from transforms3d.euler import euler2mat
 
             # Easier tiers grip farther toward the selected end and keep the
@@ -454,7 +454,7 @@ def setup_insert(cls):
             # that keeps the opposite end inside the wrist-camera view.
             hole = env._imitation_layouts[phase]
             peg_r = frame_from_axis(
-                hole["outward"] if obj_flag == -1 else -hole["outward"]
+                hole["outward"] if end_flag == -1 else -hole["outward"]
             )
             tip_p, tip_r = position(tip, False), rotation(tip)
             q_now = env.agent.robot.get_qpos().cpu().numpy()[0].copy()
@@ -474,7 +474,7 @@ def setup_insert(cls):
                 # Head and tail link frames share their X axis. This selects
                 # the top grasp with the other half in front of the wrist
                 # camera, rather than below the image after a 180-degree flip.
-                margin, flip, r = options[int(obj_flag == -1)]
+                margin, flip, r = options[int(end_flag == -1)]
                 if margin < 0:
                     raise RuntimeError("No reachable wrist-visible InsertPeg end grasp")
             else:
@@ -538,11 +538,13 @@ def setup_insert(cls):
             if not scalar(env.agent.is_grasping(grasp)):
                 raise RuntimeError("Peg lost during lift")
 
-        def insert(e, planner, i, phase):
-            tip, grasp = ends(i)
+        def insert(e, planner, i, phase, end_flag=obj_flag, reverse_entry=False):
+            tip, grasp = ends(i, end_flag)
             hole = env._imitation_layouts[phase]
             center, outward = hole["hole_center"], hole["outward"]
-            desired_r = frame_from_axis(outward if obj_flag == -1 else -outward)
+            if reverse_entry:
+                outward = -outward
+            desired_r = frame_from_axis(outward if end_flag == -1 else -outward)
             rel_p, rel_r = env._imitation_grasp_reference
             tcp_r = desired_r @ rel_r
             # Turn the wrist above the table, keeping the grasp closed. All
@@ -752,6 +754,9 @@ def setup_insert(cls):
             "left" if env.direction == -1 else "right",
         )
 
+        if getattr(env, '_enable_study_choices', False):
+            env.study_pick_peg = pick
+            env.study_insert_peg = insert
         tasks = []
         for demo in (True, False):
             i = selected

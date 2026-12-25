@@ -24,7 +24,12 @@ class BenchmarkEnvBuilder:
         mechanism_variations=True,
     ):
         self.spec = get_task(env_id)
-        if action_space not in ACTION_SPACES:
+        if action_space == 'multi_choice':
+            from .control.choices import MENUS
+            # Human-study interface: train for practice, test for the held-out human baseline.
+            if dataset not in ('train', 'test') or metadata_path is not None or env_id not in MENUS:
+                raise ValueError('multi_choice is the human-study interface for the train and test splits only')
+        elif action_space not in ACTION_SPACES:
             raise ValueError(f"action_space must be one of {ACTION_SPACES}")
         self.env_id, self.dataset = (
             env_id,
@@ -85,6 +90,7 @@ class BenchmarkEnvBuilder:
             episode_metadata=record,
             action_space=self.action_space,
             training_study=self.dataset == 'train',
+            human_study=self.action_space == 'multi_choice',
             gui_render=self.gui_render,
             perceptual_variations=enabled,
             mechanism_variations=mechanisms,

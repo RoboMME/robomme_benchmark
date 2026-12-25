@@ -24,6 +24,7 @@ def make_episode(
     episode_metadata=None,
     action_space="waypoint",
     training_study=False,
+    human_study=False,
     gui_render=False,
     perceptual_variations=True,
     mechanism_variations=True,
@@ -36,7 +37,7 @@ def make_episode(
         raise TypeError("perceptual_variations must be a boolean")
     if type(mechanism_variations) is not bool:
         raise TypeError("mechanism_variations must be a boolean")
-    if action_space not in ACTION_SPACES:
+    if action_space not in ACTION_SPACES and not (human_study and action_space == 'multi_choice'):
         raise ValueError(f"action_space must be one of {ACTION_SPACES}")
     if observation_options.get('include_dual_subgoals') and not training_study:
         raise ValueError('Dual oracle annotations are for training development only')
@@ -139,6 +140,9 @@ def make_episode(
             )
             if action_space == "ee_pose":
                 env = EndeffectorDemonstrationWrapper(env, action_repr="rpy")
+            elif action_space == 'multi_choice':
+                from robomme_plus.control.multi_choice import SubgoalChoiceWrapper
+                env = SubgoalChoiceWrapper(env)
             elif action_space == "waypoint":
                 env = MultiStepDemonstrationWrapper(
                     env, gui_render=gui_render, vis=gui_render
@@ -148,4 +152,8 @@ def make_episode(
             env.close()
             raise
 
-    return FailAwareWrapper(ResetRetryWrapper(build(), rebuild=build))
+    env = FailAwareWrapper(ResetRetryWrapper(build(), rebuild=build))
+    if action_space == 'multi_choice':
+        from robomme_plus.control.multi_choice import StudyInfoWrapper
+        return StudyInfoWrapper(env)
+    return env
