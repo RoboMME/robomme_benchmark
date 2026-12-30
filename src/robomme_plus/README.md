@@ -200,6 +200,14 @@ report each inference seed and the mean. Do not give the policy oracle subgoals 
 test metadata. The package is `robomme_plus`; environment IDs are
 `RoboMME-Plus/<Task>-v0`.
 
+### Streaming mode (experimental)
+
+The evaluation above is serial: the simulator waits while the policy computes. In
+streaming mode the scene goes on, and the last action is repeated if no new one
+arrives within 200 ms. See the
+[streaming evaluation guide](../../doc/robomme_plus/streaming_evaluation.md). Report
+its results separately; the leaderboard uses serial mode.
+
 ## Task changes
 
 Medium and hard levels demand more memory and finer control, through longer

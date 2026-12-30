@@ -5,6 +5,9 @@ See the [evaluation guide](../../src/robomme_plus/README.md) for rules and
 [per-task results](../../doc/robomme_plus/robomme_plus_baseline_results.md) for the full breakdown.
 Each method link below provides setup and running instructions.
 
+These results use serial mode. For evaluation without waiting for the policy, see the
+[streaming evaluation guide](../../doc/robomme_plus/streaming_evaluation.md).
+
 ## Model baselines
 
 | Method | Setting | Successes (rate) |

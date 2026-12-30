@@ -145,9 +145,133 @@ def candidate_groups(positions, far, rng, max_size, cube_waits):
                     yield list(indices), anchor, spatial_cell(positions[anchor])
 
 
+_ROUTES = 24  # Per goal: two bent straight routes, then one arc, and so on.
+_COARSE = np.arange(4, DURATION, 4)  # Route samples that are tested first.
+_EPS = 1e-9  # Batched tests keep anything this close to a limit; the exact ones decide.
+
+
+def _nearest(difference):
+    """Smallest distance per batch entry."""
+    return np.sqrt(np.sum(difference*difference, axis=-1).reshape(len(difference), -1).min(axis=1))
+
+
+def _nearest_segment(before, after):
+    """_segment_distances, minimum per batch entry."""
+    velocity = after - before
+    bx, by, vx, vy = before[..., 0], before[..., 1], velocity[..., 0], velocity[..., 1]
+    t = np.clip(-(bx*vx + by*vy) / np.maximum(vx*vx + vy*vy, 1e-20), 0, 1)
+    x, y = bx + t*vx, by + t*vy
+    return np.sqrt((x*x + y*y).reshape(len(before), -1).min(axis=1))
+
+
+def _changed_arrangements(start, goals, slack):
+    """changed_arrangement for a batch of goals."""
+    before = start[:, None] - start[None, :]
+    after = goals[:, :, None] - goals[:, None]
+    reversed_pairs = np.sum(before*after, axis=-1) < slack
+    a, b = np.triu_indices(len(start), 1)
+    return ((np.linalg.norm(goals - start, axis=-1).min(axis=1) >= MIN_DISPLACEMENT - slack)
+            & reversed_pairs.any(axis=2).all(axis=1)
+            & (reversed_pairs[:, a, b].mean(axis=1) >= .5))
+
+
+class _GroupSearch:
+    """Batched pre-tests for one group. They never reject what clear_path accepts."""
+
+    def __init__(self, points, stationary, moving, button, tcp, radius):
+        bounds = np.asarray(DENSE_CUBE_BOUNDS)
+        self.low, self.high = bounds[:, 0] + radius + .002, bounds[:, 1] - radius - .002
+        self.points, self.stationary, self.moving = points, stationary, moving
+        self.fixed = ((tcp, START_CLEARANCE), (button, radius + np.sqrt(2)*.0375 + MOTION_GAP))
+        self.gap, self.end_gap = 2*radius + MOTION_GAP, max(2*radius + MOTION_GAP, 3*radius)
+        self.pairs = np.triu_indices(len(points), 1)
+
+    def _inside(self, positions):
+        axes = tuple(range(1, positions.ndim))
+        return ((positions >= self.low - _EPS) & (positions <= self.high + _EPS)).all(axis=axes)
+
+    def goals(self, goals):
+        """Which goals may be clear end positions."""
+        keep = _changed_arrangements(self.points, goals, _EPS) & self._inside(goals)
+        for point, limit in self.fixed:
+            keep &= _nearest(goals - point) >= limit - _EPS
+        a, b = self.pairs
+        keep &= _nearest(goals[:, a] - goals[:, b]) >= self.end_gap - _EPS
+        for others in (self.stationary, None if self.moving is None else self.moving[-1]):
+            if others is not None and len(others):
+                keep &= _nearest(goals[:, :, None] - others) >= self.end_gap - _EPS
+        return keep
+
+    def routes(self, goal, uniform, directions):
+        """Which of the routes may be clear."""
+        remaining = np.arange(_ROUTES)
+        for samples, distance in ((_COARSE, None), (np.arange(DURATION+1), _nearest_segment)):
+            paths = _group_paths(self.points, goal, uniform, directions, remaining, samples)
+
+            def separation(relative):
+                if distance is None:  # Too close at one sample means too close as a whole.
+                    return _nearest(relative)
+                return distance(relative[:, :-1], relative[:, 1:])
+
+            def reduce(keep):
+                nonlocal remaining, paths
+                remaining, paths = remaining[keep], paths[keep]
+
+            excursion = np.sum((paths - self.points)**2, axis=-1).max(axis=(1, 2))
+            reduce(self._inside(paths) & (np.sqrt(excursion) <= MAX_EXCURSION + _EPS))
+            for point, limit in self.fixed:
+                if len(remaining):
+                    reduce(separation(paths - point) >= limit - _EPS)
+            a, b = self.pairs
+            if len(remaining):
+                reduce(separation(paths[:, :, a] - paths[:, :, b]) >= self.gap - _EPS)
+            if len(remaining) and len(self.stationary):
+                reduce(separation(paths[:, :, :, None] - self.stationary) >= self.gap - _EPS)
+            if len(remaining) and self.moving is not None:
+                reduce(separation(paths[:, :, :, None] - self.moving[samples][:, None])
+                       >= self.gap - _EPS)
+            if not len(remaining):
+                break
+        return remaining
+
+
+def _group_paths(points, goal, uniform, directions, routes, samples):
+    """group_path for several routes at some time samples, from already drawn numbers."""
+    block, kind = routes // 3, routes % 3
+    t = np.linspace(0, 1, DURATION+1)[samples][None, :, None]
+    t = t ** (.8 + .45*uniform[block, 2*kind])[:, None]
+    ease = t*t*(3-2*t)
+    paths = np.empty((len(routes), len(samples), len(points), 2))
+    arc = kind == 2
+    straight, block_straight = ease[~arc], block[~arc]
+    delta = goal - points
+    normal = np.stack((-delta[:, 1], delta[:, 0]), axis=-1)
+    normal /= np.maximum(np.linalg.norm(normal, axis=-1, keepdims=True), 1e-9)
+    bend = normal * (-.13 + .26*uniform[block_straight, 2*kind[~arc] + 1])[..., None]
+    paths[~arc] = (points + straight[..., None]*delta
+                   + np.sin(np.pi*straight)[..., None]*bend[:, None])
+    center = (points.mean(axis=0) + goal.mean(axis=0)) / 2
+    before, after = points - center, goal - center
+    angles = np.arctan2(before[:, 1], before[:, 0])
+    final_angles = np.arctan2(after[:, 1], after[:, 0])
+    direction = directions[block[arc]][:, None]
+    turn = direction * np.mod(direction*(final_angles - angles), 2*np.pi)
+    theta = angles + ease[arc]*turn[:, None]
+    radii, final_radii = np.linalg.norm(before, axis=1), np.linalg.norm(after, axis=1)
+    distance = radii + ease[arc]*(final_radii - radii)
+    paths[arc] = center + distance[..., None]*np.stack((np.cos(theta), np.sin(theta)), axis=-1)
+    paths[:, samples == 0], paths[:, samples == DURATION] = points, goal
+    return paths
+
+
 def plan_adjustment(positions, eligible, resting, button, tcp, radius, rng, *,
                     reserved=None, slots=1, cube_waits=None, max_cluster_size=5):
-    """Plan one group against stationary cubes and other groups' timed paths."""
+    """Plan one group against stationary cubes and other groups' timed paths.
+
+    Per group: up to 40 random goals, each with 24 random routes; the first clear route wins.
+    Batched tests find the candidates. The generator is then set back and the numbers are drawn
+    again one by one, so plans and random state equal those of a one-by-one search.
+    """
     far = [int(i) for i in eligible if np.linalg.norm(positions[i] - tcp) >= START_CLEARANCE]
     # Leave at least two cubes for each remaining slot whenever possible.
     max_size = min(max_cluster_size, max(2, len(far) - 2*(min(slots, len(far)//2)-1)))
@@ -162,27 +286,59 @@ def plan_adjustment(positions, eligible, resting, button, tcp, radius, rng, *,
             positions, far, rng, max_size, cube_waits or {}):
         stationary = positions[[i for i in resting if i not in indices and i not in reserved_ids]]
         points = positions[indices]
-        assignments = [list(a) for a in permutations(range(len(points)))
-                       if changed_arrangement(points, points[list(a)])]
-        if not assignments:
+        count = len(points)
+        orders = np.array(list(permutations(range(count))))
+        orders = orders[_changed_arrangements(points, points[orders], 0)]
+        if not len(orders):
             continue
-        for attempt in range(40):
-            goal = sample_destinations(points, rng, assignments)
+        search = _GroupSearch(points, stationary, moving, button, tcp, radius)
+
+        def draw_goal():  # The same numbers as sample_destinations.
+            return rng.integers(len(orders)), rng.random(2*count)
+
+        attempt = 0
+        while attempt < 40:
+            state = rng.bit_generator.state
+            chosen, uniform = map(np.array, zip(*(draw_goal() for _ in range(40-attempt))))
+            angle = 2*np.pi*uniform[:, :count] - np.pi
+            offset = .01 + .015*uniform[:, count:, None]
+            goals = points[orders[chosen]] + offset*np.stack((np.cos(angle), np.sin(angle)), axis=-1)
+            keep = search.goals(goals)
+            if not keep.any():
+                break
+            first = int(keep.argmax())
+            rng.bit_generator.state = state
+            for _ in range(first):
+                draw_goal()
+            attempt += first + 1
+            goal = sample_destinations(points, rng, orders)
             if not changed_arrangement(points, goal):
                 continue
             if not clear_path(np.stack((goal, goal)), stationary, button, tcp, radius,
                               endpoint_gap=radius,
                               moving_obstacles=None if moving is None else moving[[-1, -1]]):
                 continue
-            for route in range(24):
+            state = rng.bit_generator.state
+            uniform, directions = np.empty((_ROUTES//3, 5, count)), np.empty(_ROUTES//3)
+            for block in range(_ROUTES//3):  # The same numbers as three calls of group_path.
+                uniform[block] = rng.random((5, count))
+                directions[block] = 2*rng.integers(2) - 1
+            candidates = search.routes(goal, uniform, directions)
+            if not len(candidates):
+                continue
+            after_routes = rng.bit_generator.state
+            rng.bit_generator.state = state
+            for route in range(candidates[-1]+1):
                 path = group_path(points, goal, rng, arc=route % 3 == 2)
-                if np.linalg.norm(path - path[0], axis=-1).max() > MAX_EXCURSION:
+                if (route not in candidates
+                        or np.linalg.norm(path - path[0], axis=-1).max() > MAX_EXCURSION):
                     continue
                 if clear_path(path, stationary, button, tcp, radius,
                               endpoint_gap=radius, moving_obstacles=moving):
                     yaw = rng.choice([-1, 1], len(indices)) * rng.uniform(np.pi/9, np.pi/3, len(indices))
                     return dict(indices=indices, path=path, kind="rearrange", yaw=yaw,
                                 anchor=anchor, region=cell)
+            rng.bit_generator.state = after_routes
     return None
 
 
