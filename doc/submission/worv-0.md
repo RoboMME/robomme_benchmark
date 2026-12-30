@@ -64,7 +64,14 @@ WoRV-0 is a fully fine-tuned Qwen3.5-9B policy that retains each episode as a mu
 
 ### Training Details
 
-We fine-tuned all parameters for 5,698 updates with peak learning rates of 2e-5 for the language model and 4e-6 for the vision tower.
+We first trained Qwen3.5-9B on 1.1B embodied reasoning tokens to obtain WoRV-0-Base. We then fine-tuned the full model on 4.23B tokens, mixing demonstrations from RoboMME, LIBERO and Mind2Act World with embodied reasoning examples. We used each RoboMME demonstration three times and varied the batch size to target 46K supervised tokens per update.
+
+| Stage | Updates | Peak learning rate | Vision learning rate |
+| --- | ---: | ---: | ---: |
+| Embodied reasoning | 4,235 | 4e-6 | 8e-7 |
+| Robot fine-tuning | 5,698 | 2e-5 | 4e-6 |
+
+Both stages used AdamW (β₁ = 0.9, β₂ = 0.95) with zero weight decay and gradient clipping at norm 1. After 250 warmup steps, we held the learning rate at its peak until the final 10% of updates, then decayed it to 1% of the peak.
 
 ### Released Checkpoints
 
